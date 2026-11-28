@@ -1,10 +1,9 @@
 {
   "cols": 1,
   "rows": 1,
-  "cell_w": 88,
-  "cell_h": 64,
-  "hotspot_x": 44,
-  "hotspot_y": 58,
-  "fps": 1,
-  "note": "Original art. Direction rows: south, southeast, east, northeast, north."
+  "cell_w": 96,
+  "cell_h": 72,
+  "hotspot_x": 48,
+  "hotspot_y": 62,
+  "fps": 1
 }
