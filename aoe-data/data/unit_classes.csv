@@ -1,0 +1,26 @@
+class_id,name
+0,Archer
+1,Artifact / relic
+2,Trade boat
+3,Building
+4,Civilian / villager
+6,Infantry
+11,"Miscellaneous (projectile, corpse, rubble)"
+12,Cavalry
+13,Siege
+18,Priest
+20,Transport ship
+21,Fishing ship
+22,War ship
+23,Chariot archer
+24,War elephant
+25,Hero (mounted / special)
+26,Elephant archer
+27,Wall
+28,Phalanx / hoplite line
+29,Tame animal
+30,Flag
+35,Chariot
+36,Horse archer / cavalry archer
+37,Doppelganger
+39,Slinger

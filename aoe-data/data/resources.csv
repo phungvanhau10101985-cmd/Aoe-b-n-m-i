@@ -1,0 +1,7 @@
+resource_id,name,note
+0,Food,"Thức ăn (lúa, săn, cá, quả)"
+1,Wood,Gỗ
+2,Stone,Đá
+3,Gold,Vàng
+4,Population,"Dân số; thường flag=0 (yêu cầu, không trừ tài nguyên)"
+30,Building slot,Ô nhà / building; thường flag=0

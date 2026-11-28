@@ -81,10 +81,11 @@ URL dạng: `https://<user>.github.io/<repo>/` (sau khi bật Pages).
 
 ## Data
 
-- `data/units.json`, `buildings.json`, `technologies.json`, `civ-mapping.json`, `economy.json`
+- `data/units.json`, `buildings.json`, `technologies.json`, `civ-mapping.json`, `economy.json` — bảng game đang chạy
+- `aoe-data/` — chỉ số tham chiếu đầy đủ (Rise of Rome): quân, nhà, công nghệ, hiệu ứng. Game chưa đọc thư mục này. Chi tiết trong `aoe-data/README.md`.
 
 ## Notes
 
-- No Age of Empires assets — placeholders only.
+- No Age of Empires assets — placeholders only. Sprite gốc không có trong repo này; phải tự vẽ trước khi phát hành.
 - Web export uses **no threads** (works without COOP/COEP headers).
 - Population: House/TC +4; training respects pop cap.

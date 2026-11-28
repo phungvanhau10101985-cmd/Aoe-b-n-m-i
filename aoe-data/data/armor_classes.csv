@@ -1,0 +1,7 @@
+class_id,name,note
+0,Unused / class 0,Best-effort label from AoE1 documentation; verify if a number looks off.
+1,Pierce / archer fire (class 1),Best-effort label from AoE1 documentation; verify if a number looks off.
+3,Class 3 (infantry-related),Best-effort label from AoE1 documentation; verify if a number looks off.
+4,Basic melee / base armor (class 4),Best-effort label from AoE1 documentation; verify if a number looks off.
+6,Building (class 6; siege bonus often via negative armor),Best-effort label from AoE1 documentation; verify if a number looks off.
+8,Cavalry / chariot (class 8),Best-effort label from AoE1 documentation; verify if a number looks off.
