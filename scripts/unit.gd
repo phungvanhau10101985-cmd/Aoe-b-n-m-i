@@ -31,6 +31,7 @@ var selected: bool = false
 const PX_PER_TILE := 48.0
 
 @onready var _body: Polygon2D = $Body
+@onready var _sprite: Sprite2D = $Sprite
 @onready var _ring: Polygon2D = $SelectRing
 @onready var _hp_bar: ColorRect = $HpBar
 @onready var _carry_label: Label = $CarryLabel
@@ -265,17 +266,13 @@ func _die() -> void:
 
 
 func _style() -> void:
-	var color := Color(0.85, 0.75, 0.45)
-	if unit_key == "clubman":
-		color = Color(0.55, 0.35, 0.2)
-	if team != GameState.player_team:
-		color = Color(0.75, 0.2, 0.2)
-	_body.color = color
-	_body.polygon = PackedVector2Array([
-		Vector2(0, -14), Vector2(10, -4), Vector2(8, 10), Vector2(-8, 10), Vector2(-10, -4)
-	])
-	_ring.polygon = Iso.diamond_points(18, 10)
-	_ring.color = Color(1, 1, 0.3, 0.45)
+	if _sprite:
+		_sprite.texture = Art.unit_tex(unit_key, team)
+		_sprite.scale = Vector2(1.15, 1.15)
+	if _body:
+		_body.visible = false
+	_ring.polygon = Iso.diamond_points(16, 9)
+	_ring.color = Color(1, 0.95, 0.35, 0.4)
 
 
 func _update_visuals() -> void:

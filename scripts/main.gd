@@ -65,11 +65,41 @@ func _setup_layout_mode() -> void:
 				GameState.build_mode = ""
 				ghost.visible = false
 			)
+		if mobile_hud.has_signal("attack_pressed"):
+			mobile_hud.attack_pressed.connect(_mobile_attack_nearest)
+		if mobile_hud.has_signal("stop_pressed"):
+			mobile_hud.stop_pressed.connect(_mobile_stop_selected)
 	if GameState.mobile_layout:
 		camera.zoom = Vector2(0.95, 0.95)
-		# Offset camera slightly so play area (right of left panel) feels centered
 		camera.offset = Vector2(GameState.left_panel_width * 0.35, 0)
 		GameState.toast("Chế độ cảm ứng landscape")
+
+
+func _mobile_stop_selected() -> void:
+	for n in GameState.selected:
+		if n is GameUnit:
+			(n as GameUnit).order = GameUnit.Order.IDLE
+			(n as GameUnit).velocity = Vector2.ZERO
+	GameState.toast("Dừng")
+
+
+func _mobile_attack_nearest() -> void:
+	var enemy: GameUnit = null
+	var best := INF
+	var origin := camera.global_position
+	for n in get_tree().get_nodes_in_group("enemy_units"):
+		if n is GameUnit:
+			var d: float = origin.distance_squared_to(n.global_position)
+			if d < best:
+				best = d
+				enemy = n
+	if enemy == null:
+		GameState.toast("Không có địch")
+		return
+	for n in GameState.selected:
+		if n is GameUnit and not (n as GameUnit).is_villager():
+			(n as GameUnit).command_attack(enemy)
+	GameState.toast("Tấn công!")
 
 
 func _auto_capture() -> void:
@@ -178,8 +208,25 @@ func _spawn_starting() -> void:
 
 
 func _spawn_resources() -> void:
-	# Trees (wood)
-	for p in [Vector2i(6, 8), Vector2i(7, 8), Vector2i(8, 7), Vector2i(5, 10), Vector2i(4, 11), Vector2i(6, 12), Vector2i(18, 6), Vector2i(19, 7), Vector2i(20, 8), Vector2i(17, 9)]:
+	# Dense forest borders via clumps + scattered gatherable trees (mockup vibe)
+	for p in [
+		Vector2i(1, 2), Vector2i(3, 1), Vector2i(5, 2), Vector2i(8, 1), Vector2i(11, 0),
+		Vector2i(15, 1), Vector2i(18, 2), Vector2i(21, 1), Vector2i(24, 2), Vector2i(26, 3),
+		Vector2i(1, 6), Vector2i(0, 10), Vector2i(1, 14), Vector2i(0, 18), Vector2i(2, 22),
+		Vector2i(26, 7), Vector2i(27, 11), Vector2i(26, 15), Vector2i(27, 19), Vector2i(25, 23),
+		Vector2i(4, 26), Vector2i(8, 27), Vector2i(12, 26), Vector2i(16, 27), Vector2i(20, 26), Vector2i(24, 25),
+	]:
+		_add_deco_clump(p)
+	# Gatherable wood nodes (irregular interior/edge)
+	var wood_spots: Array[Vector2i] = [
+		Vector2i(6, 8), Vector2i(7, 9), Vector2i(8, 7), Vector2i(5, 10), Vector2i(4, 12),
+		Vector2i(18, 6), Vector2i(19, 8), Vector2i(20, 7), Vector2i(17, 9), Vector2i(3, 15),
+		Vector2i(4, 16), Vector2i(22, 17), Vector2i(23, 16), Vector2i(2, 8), Vector2i(25, 10),
+		Vector2i(9, 3), Vector2i(14, 2), Vector2i(21, 4), Vector2i(6, 24), Vector2i(11, 25),
+	]
+	for p in wood_spots:
+		if absi(p.x - 12) <= 3 and absi(p.y - 12) <= 3:
+			continue
 		_add_resource(ResourceNode.Kind.WOOD, p, 100)
 	# Berries (food)
 	for p in [Vector2i(10, 6), Vector2i(11, 5), Vector2i(9, 5), Vector2i(15, 16), Vector2i(16, 15)]:
@@ -190,6 +237,16 @@ func _spawn_resources() -> void:
 	# Gold
 	for p in [Vector2i(7, 18), Vector2i(8, 19), Vector2i(6, 19)]:
 		_add_resource(ResourceNode.Kind.GOLD, p, 100)
+
+
+func _add_deco_clump(grid: Vector2i) -> void:
+	var s := Sprite2D.new()
+	s.texture = Art.tex(Art.TREE_CLUMP)
+	s.centered = true
+	s.position = Iso.grid_to_world(grid.x, grid.y)
+	s.offset = Vector2(0, -24)
+	s.z_index = int(s.position.y)
+	entities.add_child(s)
 
 
 func _add_resource(kind: ResourceNode.Kind, grid: Vector2i, amount: float) -> void:
@@ -208,15 +265,21 @@ func _spawn_enemies() -> void:
 
 
 func _draw_ground() -> void:
+	var grass_a: Texture2D = Art.tex(Art.GRASS)
+	var grass_b: Texture2D = Art.tex(Art.GRASS_B)
+	var dirt: Texture2D = Art.tex(Art.DIRT)
 	for y in range(0, 28):
 		for x in range(0, 28):
-			var poly := Polygon2D.new()
-			poly.polygon = Iso.diamond_points()
-			poly.position = Iso.grid_to_world(x, y)
-			var shade := 0.02 * ((x + y) % 2)
-			poly.color = Color(0.28 + shade, 0.46 + shade, 0.26 + shade)
-			poly.z_index = -1000
-			ground.add_child(poly)
+			var s := Sprite2D.new()
+			# Dirt plaza around TC
+			if absi(x - 12) <= 2 and absi(y - 12) <= 2:
+				s.texture = dirt
+			else:
+				s.texture = grass_a if ((x + y) % 2 == 0) else grass_b
+			s.centered = true
+			s.position = Iso.grid_to_world(x, y)
+			s.z_index = -1000
+			ground.add_child(s)
 
 
 func _process(delta: float) -> void:

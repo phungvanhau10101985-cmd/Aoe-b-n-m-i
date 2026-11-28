@@ -10,6 +10,7 @@ enum Kind { WOOD, FOOD, STONE, GOLD }
 var gatherers: Array = []
 
 @onready var _poly: Polygon2D = $Visual
+@onready var _sprite: Sprite2D = $Sprite
 @onready var _label: Label = $Label
 
 
@@ -49,23 +50,24 @@ func take(amount_take: float) -> float:
 
 
 func _style() -> void:
-	var color := Color.WHITE
-	var pts := Iso.diamond_points(22, 14)
+	if _poly:
+		_poly.visible = false
+	if _sprite == null:
+		return
 	match kind:
 		Kind.WOOD:
-			color = Color(0.25, 0.45, 0.18)
-			pts = PackedVector2Array([Vector2(0, -28), Vector2(14, -8), Vector2(8, 10), Vector2(-8, 10), Vector2(-14, -8)])
+			_sprite.texture = Art.tex(Art.TREE)
+			_sprite.offset = Vector2(0, -20)
+			_sprite.scale = Vector2(1.0, 1.0)
 		Kind.FOOD:
-			color = Color(0.75, 0.2, 0.35)
-			pts = Iso.diamond_points(16, 12)
+			_sprite.texture = Art.tex(Art.BERRIES)
+			_sprite.offset = Vector2(0, -8)
 		Kind.STONE:
-			color = Color(0.55, 0.55, 0.58)
-			pts = PackedVector2Array([Vector2(-12, 0), Vector2(-4, -14), Vector2(10, -10), Vector2(14, 4), Vector2(0, 12), Vector2(-14, 8)])
+			_sprite.texture = Art.tex(Art.STONE_MINE)
+			_sprite.offset = Vector2(0, -8)
 		Kind.GOLD:
-			color = Color(0.9, 0.75, 0.15)
-			pts = Iso.diamond_points(14, 10)
-	_poly.polygon = pts
-	_poly.color = color
+			_sprite.texture = Art.tex(Art.GOLD_MINE)
+			_sprite.offset = Vector2(0, -8)
 
 
 func _update_label() -> void:

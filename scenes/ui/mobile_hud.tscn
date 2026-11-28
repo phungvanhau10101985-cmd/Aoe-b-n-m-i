@@ -15,87 +15,43 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="LeftPanel" type="PanelContainer" parent="Root"]
-custom_minimum_size = Vector2(168, 0)
+[node name="LeftPanel" type="TextureRect" parent="Root"]
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Margin" type="MarginContainer" parent="Root/LeftPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="CmdBox" type="VBoxContainer" parent="Root/LeftPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/LeftPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
+[node name="BtnGrid" type="GridContainer" parent="Root/LeftPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.82, 0.4, 1)
-theme_override_font_sizes/font_size = 14
-text = "Lệnh"
-horizontal_alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
 
-[node name="Selection" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.9, 0.85, 1)
-theme_override_font_sizes/font_size = 12
-text = "Chưa chọn"
-autowrap_mode = 2
-
-[node name="Fixed" type="VBoxContainer" parent="Root/LeftPanel/Margin/CmdBox"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="BtnAllVillagers" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Chọn dân"
-
-[node name="BtnHouse" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Xây Nhà"
-
-[node name="BtnBarracks" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Barracks"
-
-[node name="BtnGranary" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Granary"
-
-[node name="BtnStorage" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Kho chứa"
-
-[node name="BtnTrain" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Luyện (Q)"
-
-[node name="BtnCancel" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-text = "Hủy"
-
-[node name="Dynamic" type="VBoxContainer" parent="Root/LeftPanel/Margin/CmdBox"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Hint" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
+[node name="Selection" type="Label" parent="Root/LeftPanel/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 10
-theme_override_colors/font_color = Color(0.65, 0.7, 0.65, 1)
-theme_override_font_sizes/font_size = 10
-text = "hint"
-autowrap_mode = 3
+theme_override_colors/font_color = Color(0.95, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 2
+horizontal_alignment = 1
 
 [node name="PlayArea" type="Control" parent="Root"]
 layout_mode = 2
@@ -103,68 +59,103 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ResBar" type="ColorRect" parent="Root/PlayArea"]
+[node name="ResBar" type="TextureRect" parent="Root/PlayArea"]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 36.0
+offset_bottom = 28.0
 grow_horizontal = 2
 mouse_filter = 2
-color = Color(0.06, 0.08, 0.06, 0.88)
+expand_mode = 1
+stretch_mode = 1
 
-[node name="Civ" type="Label" parent="Root/PlayArea/ResBar"]
+[node name="Icons" type="HBoxContainer" parent="Root/PlayArea/ResBar"]
+layout_mode = 0
 offset_left = 8.0
-offset_top = 6.0
-offset_right = 120.0
-offset_bottom = 30.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.95, 0.82, 0.4, 1)
-theme_override_font_sizes/font_size = 13
-text = "Văn Lang"
+offset_top = 2.0
+offset_right = 520.0
+offset_bottom = 26.0
+theme_override_constants/separation = 4
 
-[node name="Resources" type="Label" parent="Root/PlayArea/ResBar"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -12.0
-offset_right = 140.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.95, 0.95, 0.9, 1)
-theme_override_font_sizes/font_size = 13
-text = "resources"
-horizontal_alignment = 1
+[node name="FoodIcon" type="TextureRect" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(18, 14)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Pop" type="Label" parent="Root/PlayArea/ResBar"]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -12.0
-offset_right = -8.0
-offset_bottom = 12.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+[node name="Food" type="Label" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "0"
+vertical_alignment = 1
+
+[node name="WoodIcon" type="TextureRect" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(18, 14)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wood" type="Label" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "0"
+vertical_alignment = 1
+
+[node name="GoldIcon" type="TextureRect" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Gold" type="Label" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "0"
+vertical_alignment = 1
+
+[node name="StoneIcon" type="TextureRect" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(18, 14)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stone" type="Label" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "0"
+vertical_alignment = 1
+
+[node name="PopIcon" type="TextureRect" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(14, 16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pop" type="Label" parent="Root/PlayArea/ResBar/Icons"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 13
 text = "0/4"
-horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Message" type="Label" parent="Root/PlayArea"]
-offset_left = 12.0
-offset_top = 44.0
+offset_left = 10.0
+offset_top = 34.0
 offset_right = 420.0
-offset_bottom = 68.0
+offset_bottom = 56.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.55, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
 text = ""
 
 [node name="Minimap" type="Control" parent="Root/PlayArea"]
@@ -173,10 +164,21 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -122.0
-offset_top = -122.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = -130.0
+offset_top = -130.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 0
+
+[node name="Frame" type="TextureRect" parent="Root/PlayArea/Minimap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

@@ -30,17 +30,10 @@ func use_mobile_layout() -> bool:
 		return true
 	if OS.has_feature("mobile"):
 		return true
-	# HTML5: prefer landscape mobile chrome (phone playtest). Desktop browsers
-	# with a tall window keep the mouse HUD; short landscape → mobile chrome.
+	# HTML5 playtest: always use landscape stone HUD (mockup target).
 	if OS.has_feature("web"):
-		if DisplayServer.is_touchscreen_available():
-			return true
-		var wsz := DisplayServer.window_get_size()
-		if wsz.y > 0 and float(wsz.x) / float(wsz.y) >= 1.25 and wsz.y <= 700:
-			return true
-		# JS user-agent fallback for phones that report as desktop width
-		if OS.has_feature("web_android") or OS.has_feature("web_ios"):
-			return true
+		return true
+
 	# Landscape phone / small tablet heuristic (native)
 	var sz := DisplayServer.window_get_size()
 	if sz.y > 0 and float(sz.x) / float(sz.y) >= 1.3 and sz.y <= 520:

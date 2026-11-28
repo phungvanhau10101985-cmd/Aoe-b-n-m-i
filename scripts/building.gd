@@ -19,6 +19,7 @@ var selected: bool = false
 var grid_pos: Vector2i = Vector2i.ZERO
 
 @onready var _body: Polygon2D = $Body
+@onready var _sprite: Sprite2D = $Sprite
 @onready var _ring: Polygon2D = $SelectRing
 @onready var _label: Label = $Label
 @onready var _progress: ProgressBar = $Progress
@@ -187,34 +188,20 @@ func _destroy() -> void:
 
 
 func _style() -> void:
-	var color := Color(0.45, 0.4, 0.35)
-	match building_key:
-		"town_center":
-			color = Color(0.55, 0.35, 0.2)
-		"house":
-			color = Color(0.7, 0.55, 0.35)
-		"barracks":
-			color = Color(0.4, 0.3, 0.28)
-		"granary":
-			color = Color(0.65, 0.55, 0.25)
-		"storage_pit":
-			color = Color(0.5, 0.5, 0.55)
-	if not complete:
-		color = color.darkened(0.35)
-	if team != GameState.player_team:
-		color = Color(0.55, 0.15, 0.15)
-	var hw := 18.0 + footprint.x * 8.0
+	if _sprite:
+		_sprite.texture = Art.building_tex(building_key, complete)
+		var sc := 1.0 + maxf(0.0, float(footprint.x - 2) * 0.12)
+		_sprite.scale = Vector2(sc, sc)
+		if team != GameState.player_team:
+			_sprite.modulate = Color(1.0, 0.55, 0.55)
+		else:
+			_sprite.modulate = Color.WHITE
+	if _body:
+		_body.visible = false
+	var hw := 20.0 + footprint.x * 8.0
 	var hh := 12.0 + footprint.y * 5.0
-	_body.polygon = PackedVector2Array([
-		Vector2(0, -hh - 8),
-		Vector2(hw, -4),
-		Vector2(hw * 0.6, hh),
-		Vector2(-hw * 0.6, hh),
-		Vector2(-hw, -4),
-	])
-	_body.color = color
 	_ring.polygon = Iso.diamond_points(hw + 4, hh + 4)
-	_ring.color = Color(0.3, 0.9, 1.0, 0.4)
+	_ring.color = Color(0.95, 0.85, 0.35, 0.35)
 
 
 func _refresh_label() -> void:
