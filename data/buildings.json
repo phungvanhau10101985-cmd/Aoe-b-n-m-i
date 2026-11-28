@@ -1,0 +1,951 @@
+{
+  "schema_version": 1,
+  "game": "aoe1_ror_classic",
+  "buildings": [
+    {
+      "key": "town_center",
+      "name_en": "Town Center",
+      "name_vi": "Trung tâm thành",
+      "category": "economic",
+      "age": "stone",
+      "hp": 600,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 200,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 60,
+      "pop_provided": 4,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "government_center"
+      ],
+      "researches": [
+        "tool_age",
+        "bronze_age",
+        "iron_age"
+      ],
+      "trains": [
+        "villager"
+      ],
+      "drop_off": [
+        "food",
+        "wood",
+        "gold",
+        "stone"
+      ],
+      "expansion": "aoe1",
+      "notes": [
+        "Starting TC free. Additional TCs require Government Center. Drop-off for all resources.",
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "house",
+      "name_en": "House",
+      "name_vi": "Nhà",
+      "category": "economic",
+      "age": "stone",
+      "hp": 75,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "cost": {
+        "food": 0,
+        "wood": 30,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 20,
+      "pop_provided": 4,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "town_center"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "barracks",
+      "name_en": "Barracks",
+      "name_vi": "Doanh trại",
+      "category": "military",
+      "age": "stone",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 125,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 30,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [],
+      "researches": [
+        "battle_axe",
+        "short_sword",
+        "broad_sword",
+        "long_sword",
+        "legion"
+      ],
+      "trains": [
+        "clubman",
+        "axeman",
+        "slinger",
+        "short_swordsman",
+        "broad_swordsman",
+        "long_swordsman",
+        "legion"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "granary",
+      "name_en": "Granary",
+      "name_vi": "Kho lương",
+      "category": "economic",
+      "age": "stone",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 120,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 30,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [],
+      "researches": [
+        "small_wall",
+        "medium_wall",
+        "fortification",
+        "watch_tower",
+        "sentry_tower",
+        "guard_tower",
+        "ballista_tower"
+      ],
+      "trains": [],
+      "drop_off": [
+        "food_forage_farm"
+      ],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "storage_pit",
+      "name_en": "Storage Pit",
+      "name_vi": "Kho chứa",
+      "category": "economic",
+      "age": "stone",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 120,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 30,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [],
+      "researches": [
+        "toolworking",
+        "metalworking",
+        "metallurgy",
+        "bronze_shield",
+        "iron_shield",
+        "tower_shield",
+        "leather_armor_archers",
+        "scale_armor_archers",
+        "chain_mail_archers",
+        "leather_armor_cavalry",
+        "scale_armor_cavalry",
+        "chain_mail_cavalry",
+        "leather_armor_infantry",
+        "scale_armor_infantry",
+        "chain_mail_infantry"
+      ],
+      "trains": [],
+      "drop_off": [
+        "wood",
+        "gold",
+        "stone",
+        "food_hunt_fish"
+      ],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "dock",
+      "name_en": "Dock",
+      "name_vi": "Bến cảng",
+      "category": "military",
+      "age": "stone",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 50,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [],
+      "researches": [
+        "war_galley",
+        "trireme",
+        "catapult_trireme",
+        "juggernaut",
+        "fishing_ship",
+        "merchant_ship",
+        "heavy_transport"
+      ],
+      "trains": [
+        "fishing_boat",
+        "fishing_ship",
+        "trade_boat",
+        "merchant_ship",
+        "light_transport",
+        "heavy_transport",
+        "scout_ship",
+        "war_galley",
+        "fire_galley",
+        "trireme",
+        "catapult_trireme",
+        "juggernaut"
+      ],
+      "drop_off": [
+        "food_fish_boats"
+      ],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "archery_range",
+      "name_en": "Archery Range",
+      "name_vi": "Trường bắn",
+      "category": "military",
+      "age": "tool",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 40,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "barracks"
+      ],
+      "researches": [
+        "improved_bow",
+        "composite_bow",
+        "heavy_horse_archer"
+      ],
+      "trains": [
+        "bowman",
+        "improved_bowman",
+        "composite_bowman",
+        "chariot_archer",
+        "elephant_archer",
+        "horse_archer",
+        "heavy_horse_archer"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "stable",
+      "name_en": "Stable",
+      "name_vi": "Chuồng ngựa",
+      "category": "military",
+      "age": "tool",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 40,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "barracks"
+      ],
+      "researches": [
+        "heavy_cavalry",
+        "cataphract",
+        "scythe_chariot",
+        "armored_elephant"
+      ],
+      "trains": [
+        "scout",
+        "camel_rider",
+        "chariot",
+        "scythe_chariot",
+        "cavalry",
+        "heavy_cavalry",
+        "cataphract",
+        "war_elephant",
+        "armored_elephant"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "market",
+      "name_en": "Market",
+      "name_vi": "Chợ",
+      "category": "economic",
+      "age": "tool",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 40,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "granary"
+      ],
+      "researches": [
+        "woodworking",
+        "artisanship",
+        "craftsmanship",
+        "stone_mining",
+        "siegecraft",
+        "gold_mining",
+        "coinage",
+        "domestication",
+        "plow",
+        "irrigation",
+        "wheel"
+      ],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "farm",
+      "name_en": "Farm",
+      "name_vi": "Nông trại",
+      "category": "economic",
+      "age": "tool",
+      "hp": 50,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 30,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "market"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Base food capacity 250. Domestication/Plow/Irrigation each +75 food (RoR manual).",
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "government_center",
+      "name_en": "Government Center",
+      "name_vi": "Trung tâm chính quyền",
+      "category": "research",
+      "age": "bronze",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 175,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 60,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "market"
+      ],
+      "researches": [
+        "architecture",
+        "nobility",
+        "writing",
+        "aristocracy",
+        "alchemy",
+        "ballistics",
+        "engineering",
+        "logistics"
+      ],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "temple",
+      "name_en": "Temple",
+      "name_vi": "Đền thờ",
+      "category": "research",
+      "age": "bronze",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 200,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 60,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "market"
+      ],
+      "researches": [
+        "astrology",
+        "mysticism",
+        "polytheism",
+        "fanaticism",
+        "monotheism",
+        "afterlife",
+        "jihad",
+        "martyrdom",
+        "medicine"
+      ],
+      "trains": [
+        "priest"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "academy",
+      "name_en": "Academy",
+      "name_vi": "Học viện",
+      "category": "military",
+      "age": "bronze",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 200,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 60,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "barracks",
+        "stable"
+      ],
+      "researches": [
+        "phalanx",
+        "centurion"
+      ],
+      "trains": [
+        "hoplite",
+        "phalanx",
+        "centurion"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "siege_workshop",
+      "name_en": "Siege Workshop",
+      "name_vi": "Xưởng công thành",
+      "category": "military",
+      "age": "bronze",
+      "hp": 350,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "cost": {
+        "food": 0,
+        "wood": 200,
+        "gold": 0,
+        "stone": 0
+      },
+      "build_time": 60,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "barracks",
+        "archery_range"
+      ],
+      "researches": [
+        "catapult",
+        "heavy_catapult",
+        "helepolis"
+      ],
+      "trains": [
+        "stone_thrower",
+        "catapult",
+        "heavy_catapult",
+        "ballista",
+        "helepolis"
+      ],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "wonder",
+      "name_en": "Wonder",
+      "name_vi": "Kỳ quan",
+      "category": "wonder",
+      "age": "iron",
+      "hp": 500,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 5,
+        "h": 5
+      },
+      "cost": {
+        "food": 0,
+        "wood": 1000,
+        "gold": 1000,
+        "stone": 1000
+      },
+      "build_time": 7200,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "BlackDouglas lists ~2 hours build time with one villager. Winning by Wonder requires it to stand for the countdown.",
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "small_wall",
+      "name_en": "Small Wall",
+      "name_vi": "Tường nhỏ",
+      "category": "defense",
+      "age": "tool",
+      "hp": 200,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 5
+      },
+      "build_time": 8,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "small_wall"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "medium_wall",
+      "name_en": "Medium Wall",
+      "name_vi": "Tường vừa",
+      "category": "defense",
+      "age": "bronze",
+      "hp": 300,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 5
+      },
+      "build_time": 8,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "medium_wall"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "fortification",
+      "name_en": "Fortification",
+      "name_vi": "Thành lũy",
+      "category": "defense",
+      "age": "iron",
+      "hp": 400,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 5
+      },
+      "build_time": 8,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 0,
+      "range": 0,
+      "reload_time": 0.0,
+      "prerequisites": [
+        "fortification"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "watch_tower",
+      "name_en": "Watch Tower",
+      "name_vi": "Tháp canh",
+      "category": "defense",
+      "age": "tool",
+      "hp": 100,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 150
+      },
+      "build_time": 80,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 3,
+      "range": 5,
+      "reload_time": 1.5,
+      "prerequisites": [
+        "watch_tower"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Classic AoE1 towers are 2x2. Pierce attack.",
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "sentry_tower",
+      "name_en": "Sentry Tower",
+      "name_vi": "Tháp gác",
+      "category": "defense",
+      "age": "bronze",
+      "hp": 150,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 150
+      },
+      "build_time": 80,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 4,
+      "range": 6,
+      "reload_time": 1.5,
+      "prerequisites": [
+        "sentry_tower"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "guard_tower",
+      "name_en": "Guard Tower",
+      "name_vi": "Tháp bảo vệ",
+      "category": "defense",
+      "age": "iron",
+      "hp": 200,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 150
+      },
+      "build_time": 80,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 6,
+      "range": 7,
+      "reload_time": 1.5,
+      "prerequisites": [
+        "guard_tower"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    },
+    {
+      "key": "ballista_tower",
+      "name_en": "Ballista Tower",
+      "name_vi": "Tháp nỏ",
+      "category": "defense",
+      "age": "iron",
+      "hp": 200,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 0,
+        "stone": 150
+      },
+      "build_time": 80,
+      "pop_provided": 0,
+      "garrison": 0,
+      "attack": 20,
+      "range": 7,
+      "reload_time": 3.0,
+      "prerequisites": [
+        "ballista_tower",
+        "ballistics"
+      ],
+      "researches": [],
+      "trains": [],
+      "drop_off": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Armor 0/0 base; AoE1 applies ~0.2x damage multiplier vs buildings. Exact wall/tower armor class values uncertain in public tables."
+      ]
+    }
+  ]
+}

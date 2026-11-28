@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "mappings": [
+    {
+      "faction_key": "van_lang",
+      "faction_vi": "Văn Lang",
+      "aoe_civ_key": "shang",
+      "aoe_civ_en": "Shang",
+      "bonuses_ror_manual": [
+        "Villagers cost 30% less",
+        "Wall hit points doubled"
+      ]
+    },
+    {
+      "faction_key": "au_lac",
+      "faction_vi": "Âu Lạc",
+      "aoe_civ_key": "babylonian",
+      "aoe_civ_en": "Babylonian",
+      "bonuses_ror_manual": [
+        "Wall and tower hit points doubled",
+        "Priest rejuvenation rate 30% faster",
+        "+30% stone mining"
+      ]
+    },
+    {
+      "faction_key": "dai_viet_ly_tran",
+      "faction_vi": "Đại Việt Lý–Trần",
+      "aoe_civ_key": "roman",
+      "aoe_civ_en": "Roman",
+      "bonuses_ror_manual": [
+        "Buildings cost 15% less, except towers, walls and Wonders",
+        "Towers cost 50% less",
+        "Swordsmen attack 33% faster"
+      ]
+    },
+    {
+      "faction_key": "tay_son",
+      "faction_vi": "Tây Sơn",
+      "aoe_civ_key": "persian",
+      "aoe_civ_en": "Persian",
+      "bonuses_ror_manual": [
+        "+30% hunting",
+        "War Elephant, Armored Elephant, and Elephant Archer 50% faster",
+        "Trireme +50% fire rate"
+      ]
+    },
+    {
+      "faction_key": "champa",
+      "faction_vi": "Champa",
+      "aoe_civ_key": "phoenician",
+      "aoe_civ_en": "Phoenician",
+      "bonuses_ror_manual": [
+        "War Elephant, Armored Elephant, and Elephant Archer cost 25% less",
+        "+30% woodcutting",
+        "Catapult Trireme and Juggernaught +65% fire rate"
+      ]
+    },
+    {
+      "faction_key": "phu_nam",
+      "faction_vi": "Phù Nam",
+      "aoe_civ_key": "carthaginian",
+      "aoe_civ_en": "Carthaginian",
+      "bonuses_ror_manual": [
+        "Transports 30% faster",
+        "Fire Galley +25% attack",
+        "Academy units and all elephant units +25% hit points"
+      ]
+    },
+    {
+      "faction_key": "han",
+      "faction_vi": "Hán",
+      "aoe_civ_key": "hittite",
+      "aoe_civ_en": "Hittite",
+      "bonuses_ror_manual": [
+        "Stone Thrower, Catapult, and Heavy Catapult hit points doubled",
+        "Archery Range units +1 attack",
+        "War ships +4 range (except Fire Galley)"
+      ]
+    },
+    {
+      "faction_key": "mong_nguyen",
+      "faction_vi": "Mông Nguyên",
+      "aoe_civ_key": "assyrian",
+      "aoe_civ_en": "Assyrian",
+      "bonuses_ror_manual": [
+        "Archery Range units have increased fire rate",
+        "Villagers 30% faster"
+      ]
+    },
+    {
+      "faction_key": "xiem",
+      "faction_vi": "Xiêm",
+      "aoe_civ_key": "minoan",
+      "aoe_civ_en": "Minoan",
+      "bonuses_ror_manual": [
+        "Ships cost 30% less",
+        "Composite Bowman +2 range",
+        "Farm production +25%"
+      ]
+    },
+    {
+      "faction_key": "khmer",
+      "faction_vi": "Khmer",
+      "aoe_civ_key": "sumerian",
+      "aoe_civ_en": "Sumerian",
+      "bonuses_ror_manual": [
+        "Villagers +15 hit points",
+        "Stone Thrower, Catapult, Heavy Catapult +50% fire rate",
+        "Farm production doubled"
+      ]
+    },
+    {
+      "faction_key": "nhat",
+      "faction_vi": "Nhật",
+      "aoe_civ_key": "yamato",
+      "aoe_civ_en": "Yamato",
+      "bonuses_ror_manual": [
+        "Horse archers, Scout, Cavalry, Heavy Cavalry, Cataphract cost 25% less",
+        "Villagers 30% faster",
+        "Ships +30% hit points"
+      ]
+    },
+    {
+      "faction_key": "trieu_tien",
+      "faction_vi": "Triều Tiên",
+      "aoe_civ_key": "choson",
+      "aoe_civ_en": "Choson",
+      "bonuses_ror_manual": [
+        "Long Swordsman and Legion +80 hit points",
+        "Towers +2 range",
+        "Priests cost 30% less"
+      ]
+    }
+  ],
+  "unused_aoe_civs": [
+    "egyptian",
+    "greek",
+    "macedonian",
+    "palmyran"
+  ]
+}

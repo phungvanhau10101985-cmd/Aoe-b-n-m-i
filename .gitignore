@@ -1,0 +1,17 @@
+
+*~
+.DS_Store
+export.cfg
+export_presets.cfg
+.godot/
+Godot_*
+# Godot 4
+.idea/
+.import/
+# Local binaries
+# OS / editor
+*.swp
+*.tmp
+*.translation
+.vscode/
+*.x86_64

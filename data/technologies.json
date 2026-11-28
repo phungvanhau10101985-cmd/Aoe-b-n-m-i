@@ -1,0 +1,2432 @@
+{
+  "schema_version": 1,
+  "game": "aoe1_ror_classic",
+  "technologies": [
+    {
+      "key": "tool_age",
+      "name_en": "Tool Age",
+      "name_vi": "Thời Công Cụ",
+      "building": "town_center",
+      "age": "stone",
+      "cost": {
+        "food": 500,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 120,
+      "effects": [
+        {
+          "type": "advance_age",
+          "to": "tool"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Requires two Stone Age buildings (House/Farm/walls typically do not count toward age buildings)."
+      ]
+    },
+    {
+      "key": "bronze_age",
+      "name_en": "Bronze Age",
+      "name_vi": "Thời Đồng",
+      "building": "town_center",
+      "age": "tool",
+      "cost": {
+        "food": 800,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 140,
+      "effects": [
+        {
+          "type": "advance_age",
+          "to": "bronze"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Requires two Tool Age buildings."
+      ]
+    },
+    {
+      "key": "iron_age",
+      "name_en": "Iron Age",
+      "name_vi": "Thời Sắt",
+      "building": "town_center",
+      "age": "bronze",
+      "cost": {
+        "food": 1000,
+        "wood": 0,
+        "gold": 800,
+        "stone": 0
+      },
+      "research_time": 160,
+      "effects": [
+        {
+          "type": "advance_age",
+          "to": "iron"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Requires two Bronze Age buildings."
+      ]
+    },
+    {
+      "key": "toolworking",
+      "name_en": "Toolworking",
+      "name_vi": "Gia công công cụ",
+      "building": "storage_pit",
+      "age": "tool",
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "attack",
+          "targets": [
+            "hand_to_hand_units"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "metalworking",
+      "name_en": "Metalworking",
+      "name_vi": "Gia công kim loại",
+      "building": "storage_pit",
+      "age": "bronze",
+      "cost": {
+        "food": 200,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 85,
+      "effects": [
+        {
+          "type": "attack",
+          "targets": [
+            "hand_to_hand_units"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "toolworking"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "metallurgy",
+      "name_en": "Metallurgy",
+      "name_vi": "Luyện kim",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 0,
+        "gold": 180,
+        "stone": 0
+      },
+      "research_time": 100,
+      "effects": [
+        {
+          "type": "attack",
+          "targets": [
+            "hand_to_hand_units"
+          ],
+          "delta": 3
+        }
+      ],
+      "prerequisites": [
+        "metalworking"
+      ],
+      "enables_units": [
+        "cataphract"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Required to upgrade to Cataphract."
+      ]
+    },
+    {
+      "key": "bronze_shield",
+      "name_en": "Bronze Shield",
+      "name_vi": "Khiên đồng",
+      "building": "storage_pit",
+      "age": "bronze",
+      "cost": {
+        "food": 150,
+        "wood": 0,
+        "gold": 180,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "armor_pierce",
+          "targets": [
+            "infantry"
+          ],
+          "delta": 1,
+          "vs": [
+            "slinger",
+            "ballista",
+            "helepolis",
+            "missile_weapons"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "iron_shield",
+      "name_en": "Iron Shield",
+      "name_vi": "Khiên sắt",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 200,
+        "wood": 0,
+        "gold": 320,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "armor_pierce",
+          "targets": [
+            "infantry"
+          ],
+          "delta": 1,
+          "vs": [
+            "slinger",
+            "ballista",
+            "helepolis",
+            "missile_weapons"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "bronze_shield"
+      ],
+      "enables_units": [
+        "armored_elephant"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Required for Armored Elephant upgrade (classic RoR)."
+      ]
+    },
+    {
+      "key": "tower_shield",
+      "name_en": "Tower Shield",
+      "name_vi": "Khiên thành",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 250,
+        "wood": 0,
+        "gold": 400,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "armor_pierce",
+          "targets": [
+            "infantry",
+            "academy"
+          ],
+          "delta": 1,
+          "vs": [
+            "slinger",
+            "ballista",
+            "helepolis",
+            "missile_weapons"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "iron_shield"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Research time not listed in some RoR summaries; approximated from Iron Shield duration pending confirmation."
+      ]
+    },
+    {
+      "key": "leather_armor_archers",
+      "name_en": "Leather Armor Archers",
+      "name_vi": "Giáp da cung thủ",
+      "building": "storage_pit",
+      "age": "tool",
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "archers"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Required chain for Heavy Horse Archer later"
+      ]
+    },
+    {
+      "key": "scale_armor_archers",
+      "name_en": "Scale Armor Archers",
+      "name_vi": "Giáp vảy cung thủ",
+      "building": "storage_pit",
+      "age": "bronze",
+      "cost": {
+        "food": 125,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "archers"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "leather_armor_archers"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "chain_mail_archers",
+      "name_en": "Chain Mail Archers",
+      "name_vi": "Giáp xích cung thủ",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 150,
+        "wood": 0,
+        "gold": 100,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "archers"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "scale_armor_archers"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Required for Heavy Horse Archer"
+      ]
+    },
+    {
+      "key": "leather_armor_cavalry",
+      "name_en": "Leather Armor Cavalry",
+      "name_vi": "Giáp da kỵ binh",
+      "building": "storage_pit",
+      "age": "tool",
+      "cost": {
+        "food": 125,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "cavalry"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scale_armor_cavalry",
+      "name_en": "Scale Armor Cavalry",
+      "name_vi": "Giáp vảy kỵ binh",
+      "building": "storage_pit",
+      "age": "bronze",
+      "cost": {
+        "food": 150,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "cavalry"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "leather_armor_cavalry"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "chain_mail_cavalry",
+      "name_en": "Chain Mail Cavalry",
+      "name_vi": "Giáp xích kỵ binh",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 175,
+        "wood": 0,
+        "gold": 100,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "cavalry"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "scale_armor_cavalry"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "leather_armor_infantry",
+      "name_en": "Leather Armor Infantry",
+      "name_vi": "Giáp da bộ binh",
+      "building": "storage_pit",
+      "age": "tool",
+      "cost": {
+        "food": 75,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "infantry_academy"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scale_armor_infantry",
+      "name_en": "Scale Armor Infantry",
+      "name_vi": "Giáp vảy bộ binh",
+      "building": "storage_pit",
+      "age": "bronze",
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "infantry_academy"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "leather_armor_infantry"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "chain_mail_infantry",
+      "name_en": "Chain Mail Infantry",
+      "name_vi": "Giáp xích bộ binh",
+      "building": "storage_pit",
+      "age": "iron",
+      "cost": {
+        "food": 125,
+        "wood": 0,
+        "gold": 100,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "armor_melee",
+          "targets": [
+            "infantry_academy"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [
+        "scale_armor_infantry"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "small_wall",
+      "name_en": "Small Wall",
+      "name_vi": "Nghiên cứu tường nhỏ",
+      "building": "granary",
+      "age": "tool",
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 10,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "small_wall"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [
+        "small_wall"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "medium_wall",
+      "name_en": "Medium Wall",
+      "name_vi": "Nghiên cứu tường vừa",
+      "building": "granary",
+      "age": "bronze",
+      "cost": {
+        "food": 180,
+        "wood": 0,
+        "gold": 0,
+        "stone": 50
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "medium_wall"
+        },
+        {
+          "type": "upgrade_walls",
+          "from": "small_wall",
+          "to": "medium_wall"
+        }
+      ],
+      "prerequisites": [
+        "small_wall"
+      ],
+      "enables_units": [],
+      "enables_buildings": [
+        "medium_wall"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fortification",
+      "name_en": "Fortification",
+      "name_vi": "Nghiên cứu thành lũy",
+      "building": "granary",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 0,
+        "gold": 0,
+        "stone": 175
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "fortification"
+        },
+        {
+          "type": "upgrade_walls",
+          "from": "medium_wall",
+          "to": "fortification"
+        }
+      ],
+      "prerequisites": [
+        "medium_wall"
+      ],
+      "enables_units": [],
+      "enables_buildings": [
+        "fortification"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "watch_tower",
+      "name_en": "Watch Tower",
+      "name_vi": "Nghiên cứu tháp canh",
+      "building": "granary",
+      "age": "tool",
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 10,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "watch_tower"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [
+        "watch_tower"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "sentry_tower",
+      "name_en": "Sentry Tower",
+      "name_vi": "Nghiên cứu tháp gác",
+      "building": "granary",
+      "age": "bronze",
+      "cost": {
+        "food": 120,
+        "wood": 0,
+        "gold": 0,
+        "stone": 50
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "sentry_tower"
+        },
+        {
+          "type": "upgrade_towers",
+          "from": "watch_tower",
+          "to": "sentry_tower"
+        }
+      ],
+      "prerequisites": [
+        "watch_tower"
+      ],
+      "enables_units": [],
+      "enables_buildings": [
+        "sentry_tower"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "guard_tower",
+      "name_en": "Guard Tower",
+      "name_vi": "Nghiên cứu tháp bảo vệ",
+      "building": "granary",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 0,
+        "gold": 0,
+        "stone": 100
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "guard_tower"
+        },
+        {
+          "type": "upgrade_towers",
+          "from": "sentry_tower",
+          "to": "guard_tower"
+        }
+      ],
+      "prerequisites": [
+        "sentry_tower"
+      ],
+      "enables_units": [],
+      "enables_buildings": [
+        "guard_tower"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "ballista_tower",
+      "name_en": "Ballista Tower",
+      "name_vi": "Nghiên cứu tháp nỏ",
+      "building": "granary",
+      "age": "iron",
+      "cost": {
+        "food": 1800,
+        "wood": 0,
+        "gold": 0,
+        "stone": 750
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "enable_building",
+          "building": "ballista_tower"
+        },
+        {
+          "type": "upgrade_towers",
+          "from": "guard_tower",
+          "to": "ballista_tower"
+        }
+      ],
+      "prerequisites": [
+        "guard_tower",
+        "ballistics"
+      ],
+      "enables_units": [],
+      "enables_buildings": [
+        "ballista_tower"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "battle_axe",
+      "name_en": "Battle Axe",
+      "name_vi": "Rìu chiến",
+      "building": "barracks",
+      "age": "tool",
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 40,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "clubman",
+          "to": "axeman"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "axeman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "short_sword",
+      "name_en": "Short Sword",
+      "name_vi": "Kiếm ngắn",
+      "building": "barracks",
+      "age": "bronze",
+      "cost": {
+        "food": 120,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "enable_unit",
+          "unit": "short_swordsman"
+        }
+      ],
+      "prerequisites": [
+        "battle_axe"
+      ],
+      "enables_units": [
+        "short_swordsman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "broad_sword",
+      "name_en": "Broad Sword",
+      "name_vi": "Kiếm rộng",
+      "building": "barracks",
+      "age": "bronze",
+      "cost": {
+        "food": 140,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 80,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "short_swordsman",
+          "to": "broad_swordsman"
+        }
+      ],
+      "prerequisites": [
+        "short_sword"
+      ],
+      "enables_units": [
+        "broad_swordsman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "long_sword",
+      "name_en": "Long Sword",
+      "name_vi": "Kiếm dài",
+      "building": "barracks",
+      "age": "iron",
+      "cost": {
+        "food": 160,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 90,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "broad_swordsman",
+          "to": "long_swordsman"
+        }
+      ],
+      "prerequisites": [
+        "broad_sword"
+      ],
+      "enables_units": [
+        "long_swordsman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "legion",
+      "name_en": "Legion",
+      "name_vi": "Quân đoàn",
+      "building": "barracks",
+      "age": "iron",
+      "cost": {
+        "food": 1400,
+        "wood": 0,
+        "gold": 600,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "long_swordsman",
+          "to": "legion"
+        }
+      ],
+      "prerequisites": [
+        "long_sword"
+      ],
+      "enables_units": [
+        "legion"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "war_galley",
+      "name_en": "War Galley",
+      "name_vi": "Chiến thuyền",
+      "building": "dock",
+      "age": "bronze",
+      "cost": {
+        "food": 150,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 38,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "scout_ship",
+          "to": "war_galley"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "war_galley",
+        "fire_galley"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "trireme",
+      "name_en": "Trireme",
+      "name_vi": "Tam liệt",
+      "building": "dock",
+      "age": "iron",
+      "cost": {
+        "food": 250,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 40,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "war_galley",
+          "to": "trireme"
+        }
+      ],
+      "prerequisites": [
+        "war_galley"
+      ],
+      "enables_units": [
+        "trireme"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "catapult_trireme",
+      "name_en": "Catapult Trireme",
+      "name_vi": "Tam liệt máy bắn",
+      "building": "dock",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "enable_unit",
+          "unit": "catapult_trireme"
+        }
+      ],
+      "prerequisites": [
+        "trireme"
+      ],
+      "enables_units": [
+        "catapult_trireme"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "juggernaut",
+      "name_en": "Juggernaut",
+      "name_vi": "Siêu chiến thuyền",
+      "building": "dock",
+      "age": "iron",
+      "cost": {
+        "food": 2000,
+        "wood": 900,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "catapult_trireme",
+          "to": "juggernaut"
+        }
+      ],
+      "prerequisites": [
+        "catapult_trireme",
+        "engineering"
+      ],
+      "enables_units": [
+        "juggernaut"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fishing_ship",
+      "name_en": "Fishing Ship",
+      "name_vi": "Tàu đánh cá",
+      "building": "dock",
+      "age": "bronze",
+      "cost": {
+        "food": 50,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 15,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "fishing_boat",
+          "to": "fishing_ship"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "fishing_ship"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "merchant_ship",
+      "name_en": "Merchant Ship",
+      "name_vi": "Tàu buôn",
+      "building": "dock",
+      "age": "bronze",
+      "cost": {
+        "food": 200,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "trade_boat",
+          "to": "merchant_ship"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "merchant_ship"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_transport",
+      "name_en": "Heavy Transport",
+      "name_vi": "Tàu chở quân nặng",
+      "building": "dock",
+      "age": "iron",
+      "cost": {
+        "food": 150,
+        "wood": 125,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 38,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "light_transport",
+          "to": "heavy_transport"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "heavy_transport"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "improved_bow",
+      "name_en": "Improved Bow",
+      "name_vi": "Cung cải tiến",
+      "building": "archery_range",
+      "age": "bronze",
+      "cost": {
+        "food": 140,
+        "wood": 80,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "enable_unit",
+          "unit": "improved_bowman"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "improved_bowman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "composite_bow",
+      "name_en": "Composite Bow",
+      "name_vi": "Cung phức hợp",
+      "building": "archery_range",
+      "age": "bronze",
+      "cost": {
+        "food": 180,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 85,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "improved_bowman",
+          "to": "composite_bowman"
+        }
+      ],
+      "prerequisites": [
+        "improved_bow"
+      ],
+      "enables_units": [
+        "composite_bowman"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_horse_archer",
+      "name_en": "Heavy Horse Archer",
+      "name_vi": "Kỵ xạ nặng",
+      "building": "archery_range",
+      "age": "iron",
+      "cost": {
+        "food": 1750,
+        "wood": 0,
+        "gold": 800,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "horse_archer",
+          "to": "heavy_horse_archer"
+        }
+      ],
+      "prerequisites": [
+        "chain_mail_archers"
+      ],
+      "enables_units": [
+        "heavy_horse_archer"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_cavalry",
+      "name_en": "Heavy Cavalry",
+      "name_vi": "Kỵ binh nặng",
+      "building": "stable",
+      "age": "iron",
+      "cost": {
+        "food": 350,
+        "wood": 0,
+        "gold": 125,
+        "stone": 0
+      },
+      "research_time": 90,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "cavalry",
+          "to": "heavy_cavalry"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "heavy_cavalry"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "cataphract",
+      "name_en": "Cataphract",
+      "name_vi": "Cataphract",
+      "building": "stable",
+      "age": "iron",
+      "cost": {
+        "food": 2000,
+        "wood": 0,
+        "gold": 850,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "heavy_cavalry",
+          "to": "cataphract"
+        }
+      ],
+      "prerequisites": [
+        "heavy_cavalry",
+        "metallurgy"
+      ],
+      "enables_units": [
+        "cataphract"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scythe_chariot",
+      "name_en": "Scythe Chariot",
+      "name_vi": "Xe lưỡi liềm",
+      "building": "stable",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 1200,
+        "gold": 800,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "chariot",
+          "to": "scythe_chariot"
+        }
+      ],
+      "prerequisites": [
+        "nobility",
+        "wheel"
+      ],
+      "enables_units": [
+        "scythe_chariot"
+      ],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Upgrade cost per artho RoR: 1200 wood, 800 gold."
+      ]
+    },
+    {
+      "key": "armored_elephant",
+      "name_en": "Armored Elephant",
+      "name_vi": "Voi bọc thép",
+      "building": "stable",
+      "age": "iron",
+      "cost": {
+        "food": 1000,
+        "wood": 0,
+        "gold": 1200,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "war_elephant",
+          "to": "armored_elephant"
+        }
+      ],
+      "prerequisites": [
+        "iron_shield"
+      ],
+      "enables_units": [
+        "armored_elephant"
+      ],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Research time uncertain in public tables; listed as major Iron upgrade (~2:30 class)."
+      ]
+    },
+    {
+      "key": "woodworking",
+      "name_en": "Woodworking",
+      "name_vi": "Chế gỗ",
+      "building": "market",
+      "age": "tool",
+      "cost": {
+        "food": 120,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "wood",
+          "delta_abs": 2
+        },
+        {
+          "type": "carry",
+          "resource": "wood",
+          "delta": 2
+        },
+        {
+          "type": "range",
+          "targets": [
+            "missile_weapons"
+          ],
+          "delta": 1
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "artisanship",
+      "name_en": "Artisanship",
+      "name_vi": "Thủ công",
+      "building": "market",
+      "age": "bronze",
+      "cost": {
+        "food": 170,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 80,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "wood",
+          "delta_abs": 2
+        },
+        {
+          "type": "carry",
+          "resource": "wood",
+          "delta": 2
+        },
+        {
+          "type": "range",
+          "targets": [
+            "missile_weapons"
+          ],
+          "delta": 1
+        }
+      ],
+      "prerequisites": [
+        "woodworking"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "craftsmanship",
+      "name_en": "Craftsmanship",
+      "name_vi": "Thợ bậc thầy",
+      "building": "market",
+      "age": "iron",
+      "cost": {
+        "food": 240,
+        "wood": 200,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 100,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "wood",
+          "delta_abs": 2
+        },
+        {
+          "type": "carry",
+          "resource": "wood",
+          "delta": 2
+        },
+        {
+          "type": "range",
+          "targets": [
+            "missile_weapons"
+          ],
+          "delta": 1
+        }
+      ],
+      "prerequisites": [
+        "artisanship"
+      ],
+      "enables_units": [
+        "helepolis"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "stone_mining",
+      "name_en": "Stone Mining",
+      "name_vi": "Khai thác đá",
+      "building": "market",
+      "age": "tool",
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 0,
+        "stone": 50
+      },
+      "research_time": 30,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "stone",
+          "delta_abs": 3
+        },
+        {
+          "type": "carry",
+          "resource": "stone",
+          "delta": 3
+        },
+        {
+          "type": "attack",
+          "targets": [
+            "slinger"
+          ],
+          "delta": 1
+        },
+        {
+          "type": "range",
+          "targets": [
+            "slinger"
+          ],
+          "delta": 1
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "siegecraft",
+      "name_en": "Siegecraft",
+      "name_vi": "Công thành thuật",
+      "building": "market",
+      "age": "iron",
+      "cost": {
+        "food": 190,
+        "wood": 0,
+        "gold": 0,
+        "stone": 100
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "stone",
+          "delta_abs": 3
+        },
+        {
+          "type": "carry",
+          "resource": "stone",
+          "delta": 3
+        },
+        {
+          "type": "special",
+          "targets": [
+            "villager"
+          ],
+          "effect": "can_destroy_walls_towers"
+        },
+        {
+          "type": "attack",
+          "targets": [
+            "slinger"
+          ],
+          "delta": 1
+        },
+        {
+          "type": "range",
+          "targets": [
+            "slinger"
+          ],
+          "delta": 1
+        }
+      ],
+      "prerequisites": [
+        "stone_mining"
+      ],
+      "enables_units": [
+        "heavy_catapult"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "gold_mining",
+      "name_en": "Gold Mining",
+      "name_vi": "Khai thác vàng",
+      "building": "market",
+      "age": "tool",
+      "cost": {
+        "food": 120,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "gather_rate",
+          "resource": "gold",
+          "delta_abs": 3
+        },
+        {
+          "type": "carry",
+          "resource": "gold",
+          "delta": 3
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "coinage",
+      "name_en": "Coinage",
+      "name_vi": "Đúc tiền",
+      "building": "market",
+      "age": "iron",
+      "cost": {
+        "food": 200,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "gather_rate_pct",
+          "resource": "gold",
+          "delta_pct": 25
+        },
+        {
+          "type": "tribute_free",
+          "value": true
+        }
+      ],
+      "prerequisites": [
+        "gold_mining"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "domestication",
+      "name_en": "Domestication",
+      "name_vi": "Thuần hóa",
+      "building": "market",
+      "age": "tool",
+      "cost": {
+        "food": 200,
+        "wood": 50,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 40,
+      "effects": [
+        {
+          "type": "farm_food",
+          "delta": 75
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "plow",
+      "name_en": "Plow",
+      "name_vi": "Cày",
+      "building": "market",
+      "age": "bronze",
+      "cost": {
+        "food": 250,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "farm_food",
+          "delta": 75
+        }
+      ],
+      "prerequisites": [
+        "domestication"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "irrigation",
+      "name_en": "Irrigation",
+      "name_vi": "Tưới tiêu",
+      "building": "market",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 100,
+      "effects": [
+        {
+          "type": "farm_food",
+          "delta": 75
+        }
+      ],
+      "prerequisites": [
+        "plow"
+      ],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "wheel",
+      "name_en": "Wheel",
+      "name_vi": "Bánh xe",
+      "building": "market",
+      "age": "bronze",
+      "cost": {
+        "food": 175,
+        "wood": 75,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "speed_pct",
+          "targets": [
+            "villager"
+          ],
+          "delta_pct": 30
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "chariot",
+        "chariot_archer",
+        "scythe_chariot"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "RoR manual: villagers 30% faster; required for Chariot / Scythe Chariot / Chariot Archer."
+      ]
+    },
+    {
+      "key": "architecture",
+      "name_en": "Architecture",
+      "name_vi": "Kiến trúc",
+      "building": "government_center",
+      "age": "bronze",
+      "cost": {
+        "food": 150,
+        "wood": 175,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "build_time_pct",
+          "targets": [
+            "buildings",
+            "walls"
+          ],
+          "delta_pct": -33
+        },
+        {
+          "type": "hp_pct",
+          "targets": [
+            "buildings",
+            "walls"
+          ],
+          "delta_pct": 20
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "nobility",
+      "name_en": "Nobility",
+      "name_vi": "Quý tộc",
+      "building": "government_center",
+      "age": "bronze",
+      "cost": {
+        "food": 175,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 70,
+      "effects": [
+        {
+          "type": "hp_pct",
+          "targets": [
+            "cavalry",
+            "camel_rider",
+            "chariot",
+            "scythe_chariot",
+            "chariot_archer",
+            "horse_archer",
+            "heavy_horse_archer"
+          ],
+          "delta_pct": 15
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "scythe_chariot"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "writing",
+      "name_en": "Writing",
+      "name_vi": "Chữ viết",
+      "building": "government_center",
+      "age": "bronze",
+      "cost": {
+        "food": 200,
+        "wood": 0,
+        "gold": 75,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "shared_exploration",
+          "value": true
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "aristocracy",
+      "name_en": "Aristocracy",
+      "name_vi": "Quý tộc chế",
+      "building": "government_center",
+      "age": "iron",
+      "cost": {
+        "food": 175,
+        "wood": 0,
+        "gold": 150,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "speed_pct",
+          "targets": [
+            "academy_units"
+          ],
+          "delta_pct": 25
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "centurion"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "alchemy",
+      "name_en": "Alchemy",
+      "name_vi": "Giả kim",
+      "building": "government_center",
+      "age": "iron",
+      "cost": {
+        "food": 250,
+        "wood": 0,
+        "gold": 200,
+        "stone": 0
+      },
+      "research_time": 100,
+      "effects": [
+        {
+          "type": "attack",
+          "targets": [
+            "slinger",
+            "siege_weapons",
+            "missile_weapons"
+          ],
+          "delta": 1
+        },
+        {
+          "type": "attack",
+          "targets": [
+            "fire_galley"
+          ],
+          "delta": 6
+        },
+        {
+          "type": "attack",
+          "targets": [
+            "ballista",
+            "helepolis"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "RoR manual: +1 missile/siege/slinger; Fire Galley +6; Ballista/Helepolis +2."
+      ]
+    },
+    {
+      "key": "ballistics",
+      "name_en": "Ballistics",
+      "name_vi": "Đạn đạo học",
+      "building": "government_center",
+      "age": "iron",
+      "cost": {
+        "food": 200,
+        "wood": 0,
+        "gold": 50,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "accuracy",
+          "targets": [
+            "siege_missile"
+          ],
+          "improved": true
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [
+        "ballista_tower"
+      ],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "engineering",
+      "name_en": "Engineering",
+      "name_vi": "Kỹ thuật",
+      "building": "government_center",
+      "age": "iron",
+      "cost": {
+        "food": 200,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 70,
+      "effects": [
+        {
+          "type": "range",
+          "targets": [
+            "siege_weapons"
+          ],
+          "delta": 2
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "juggernaut"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "logistics",
+      "name_en": "Logistics",
+      "name_vi": "Hậu cần",
+      "building": "government_center",
+      "age": "bronze",
+      "cost": {
+        "food": 180,
+        "wood": 0,
+        "gold": 100,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "pop_cost",
+          "targets": [
+            "barracks_units_except_slinger"
+          ],
+          "multiplier": 0.5
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Research time not always listed; estimated ~60s from similar Bronze GC techs."
+      ]
+    },
+    {
+      "key": "astrology",
+      "name_en": "Astrology",
+      "name_vi": "Chiêm tinh",
+      "building": "temple",
+      "age": "bronze",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 150,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "conversion_chance_pct",
+          "delta_pct": 30
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "mysticism",
+      "name_en": "Mysticism",
+      "name_vi": "Huyền bí",
+      "building": "temple",
+      "age": "bronze",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "hp_pct",
+          "targets": [
+            "priest"
+          ],
+          "delta_pct": 100
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "polytheism",
+      "name_en": "Polytheism",
+      "name_vi": "Đa thần",
+      "building": "temple",
+      "age": "bronze",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 50,
+      "effects": [
+        {
+          "type": "speed_pct",
+          "targets": [
+            "priest"
+          ],
+          "delta_pct": 40
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fanaticism",
+      "name_en": "Fanaticism",
+      "name_vi": "Cuồng tín",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 150,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "rejuvenation_pct",
+          "targets": [
+            "priest"
+          ],
+          "delta_pct": 50
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "monotheism",
+      "name_en": "Monotheism",
+      "name_vi": "Độc thần",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 350,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "convert_buildings_and_priests",
+          "value": true,
+          "except": [
+            "town_center",
+            "wonder"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "afterlife",
+      "name_en": "Afterlife",
+      "name_vi": "Hậu kiếp",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 275,
+        "stone": 0
+      },
+      "research_time": 75,
+      "effects": [
+        {
+          "type": "conversion_range",
+          "targets": [
+            "priest"
+          ],
+          "delta": 3
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "jihad",
+      "name_en": "Jihad",
+      "name_vi": "Thánh chiến",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 120,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "hp",
+          "targets": [
+            "villager"
+          ],
+          "delta": 40
+        },
+        {
+          "type": "attack",
+          "targets": [
+            "villager"
+          ],
+          "delta": 7
+        },
+        {
+          "type": "speed",
+          "targets": [
+            "villager"
+          ],
+          "delta": 0.11
+        },
+        {
+          "type": "carry",
+          "targets": [
+            "villager"
+          ],
+          "delta": -8
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": [
+        "Exact numeric deltas for Jihad vary slightly by source; HP/attack/speed/carry from community wiki + BlackDouglas."
+      ]
+    },
+    {
+      "key": "martyrdom",
+      "name_en": "Martyrdom",
+      "name_vi": "Tuẫn đạo",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 600,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "sacrifice_priest_instant_convert",
+          "except": [
+            "priest"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Research time uncertain."
+      ]
+    },
+    {
+      "key": "medicine",
+      "name_en": "Medicine",
+      "name_vi": "Y thuật",
+      "building": "temple",
+      "age": "iron",
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 150,
+        "stone": 0
+      },
+      "research_time": 60,
+      "effects": [
+        {
+          "type": "heal_rate",
+          "targets": [
+            "priest"
+          ],
+          "improved": true
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [],
+      "enables_buildings": [],
+      "expansion": "ror",
+      "notes": [
+        "Exact heal-rate multiplier not consistently published."
+      ]
+    },
+    {
+      "key": "phalanx",
+      "name_en": "Phalanx",
+      "name_vi": "Phalanx",
+      "building": "academy",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 0,
+        "gold": 100,
+        "stone": 0
+      },
+      "research_time": 90,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "hoplite",
+          "to": "phalanx"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "phalanx"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "centurion",
+      "name_en": "Centurion",
+      "name_vi": "Centurion",
+      "building": "academy",
+      "age": "iron",
+      "cost": {
+        "food": 1800,
+        "wood": 0,
+        "gold": 700,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "phalanx",
+          "to": "centurion"
+        }
+      ],
+      "prerequisites": [
+        "phalanx",
+        "aristocracy"
+      ],
+      "enables_units": [
+        "centurion"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "catapult",
+      "name_en": "Catapult",
+      "name_vi": "Máy công thành",
+      "building": "siege_workshop",
+      "age": "iron",
+      "cost": {
+        "food": 300,
+        "wood": 250,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 100,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "stone_thrower",
+          "to": "catapult"
+        }
+      ],
+      "prerequisites": [],
+      "enables_units": [
+        "catapult"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_catapult",
+      "name_en": "Heavy Catapult",
+      "name_vi": "Máy công thành nặng",
+      "building": "siege_workshop",
+      "age": "iron",
+      "cost": {
+        "food": 1800,
+        "wood": 900,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "catapult",
+          "to": "heavy_catapult"
+        }
+      ],
+      "prerequisites": [
+        "catapult",
+        "siegecraft"
+      ],
+      "enables_units": [
+        "heavy_catapult"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "helepolis",
+      "name_en": "Helepolis",
+      "name_vi": "Helepolis",
+      "building": "siege_workshop",
+      "age": "iron",
+      "cost": {
+        "food": 1500,
+        "wood": 1000,
+        "gold": 0,
+        "stone": 0
+      },
+      "research_time": 150,
+      "effects": [
+        {
+          "type": "upgrade_unit",
+          "from": "ballista",
+          "to": "helepolis"
+        }
+      ],
+      "prerequisites": [
+        "craftsmanship"
+      ],
+      "enables_units": [
+        "helepolis"
+      ],
+      "enables_buildings": [],
+      "expansion": "aoe1",
+      "notes": []
+    }
+  ]
+}

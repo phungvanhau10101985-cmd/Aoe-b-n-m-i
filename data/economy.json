@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "starting_resources": { "food": 200, "wood": 200, "gold": 0, "stone": 150 },
+  "starting_villagers": 3,
+  "population_cap_default": 50,
+  "carry_capacity": { "food": 10, "wood": 10, "stone": 10, "gold": 10 },
+  "gather_rates": {
+    "forage": 0.45,
+    "hunt": 0.4725,
+    "fish": 0.60,
+    "farm": 0.45,
+    "wood": 0.55,
+    "stone": 0.5175,
+    "gold": 0.5175
+  },
+  "civ": {
+    "faction_key": "van_lang",
+    "faction_vi": "Văn Lang",
+    "aoe_civ_key": "shang",
+    "villager_cost_multiplier": 0.7
+  },
+  "drop_off": {
+    "town_center": ["food", "wood", "gold", "stone"],
+    "granary": ["food"],
+    "storage_pit": ["wood", "gold", "stone", "food"]
+  },
+  "notes": "Granary accepts forage/farm food; Storage Pit accepts wood/gold/stone and hunt/fish food. Prototype treats berry food as forage (granary+TC) and does not distinguish hunt yet."
+}

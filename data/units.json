@@ -1,0 +1,1696 @@
+{
+  "schema_version": 1,
+  "game": "aoe1_ror_classic",
+  "notes": "Stats target Age of Empires (1997) + Rise of Rome public tables (RoR manual, BlackDouglas/artho, unitstatistics). DE/Return of Rome wiki values may differ — see notes fields and SOURCES.md.",
+  "units": [
+    {
+      "key": "villager",
+      "name_en": "Villager",
+      "name_vi": "Dân",
+      "category": "civilian",
+      "building": "town_center",
+      "age": "stone",
+      "hp": 25,
+      "attack": 3,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 1,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.1,
+      "los": 4,
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 20,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "gather_all",
+        "build",
+        "repair"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": [
+        "LOS classic uncertain; community/wiki commonly list ~4. Carry capacity base 10 all resources."
+      ]
+    },
+    {
+      "key": "priest",
+      "name_en": "Priest",
+      "name_vi": "Tu sĩ",
+      "category": "civilian",
+      "building": "temple",
+      "age": "bronze",
+      "hp": 25,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 10,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 0.8,
+      "los": 10,
+      "cost": {
+        "food": 0,
+        "wood": 0,
+        "gold": 125,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "heal",
+        "convert"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": [
+        "Conversion range listed as 10 in RoR manual unit table."
+      ]
+    },
+    {
+      "key": "clubman",
+      "name_en": "Clubman",
+      "name_vi": "Lính gậy",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "stone",
+      "hp": 40,
+      "attack": 3,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "axeman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "axeman",
+      "name_en": "Axeman",
+      "name_vi": "Lính rìu",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "tool",
+      "hp": 50,
+      "attack": 5,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [
+        "battle_axe"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "clubman",
+      "upgrade_to": "short_swordsman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "slinger",
+      "name_en": "Slinger",
+      "name_vi": "Ném đá",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "tool",
+      "hp": 25,
+      "attack": 2,
+      "armor_melee": 0,
+      "armor_pierce": 2,
+      "range": 4,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 5,
+      "cost": {
+        "food": 40,
+        "wood": 0,
+        "gold": 0,
+        "stone": 10
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [
+        {
+          "vs": "archers",
+          "bonus": 2
+        },
+        {
+          "vs": "walls_towers",
+          "bonus": "increased",
+          "notes": "bonus vs walls/towers; exact number varies by source"
+        }
+      ],
+      "special": [
+        "pierce_armor_vs_missile_ballista_helepolis_+2"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "ror",
+      "notes": [
+        "Stone Mining / Siegecraft also grant +1 attack and +1 range to Slingers (RoR manual)."
+      ]
+    },
+    {
+      "key": "short_swordsman",
+      "name_en": "Short Swordsman",
+      "name_vi": "Lính kiếm ngắn",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "bronze",
+      "hp": 60,
+      "attack": 7,
+      "armor_melee": 1,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 35,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [
+        "short_sword"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "axeman",
+      "upgrade_to": "broad_swordsman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "broad_swordsman",
+      "name_en": "Broad Swordsman",
+      "name_vi": "Lính kiếm rộng",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "bronze",
+      "hp": 70,
+      "attack": 9,
+      "armor_melee": 1,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 35,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [
+        "broad_sword"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "short_swordsman",
+      "upgrade_to": "long_swordsman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "long_swordsman",
+      "name_en": "Long Swordsman",
+      "name_vi": "Lính kiếm dài",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "iron",
+      "hp": 80,
+      "attack": 11,
+      "armor_melee": 2,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 35,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [
+        "long_sword"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "broad_swordsman",
+      "upgrade_to": "legion",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "legion",
+      "name_en": "Legion",
+      "name_vi": "Quân đoàn",
+      "category": "infantry",
+      "building": "barracks",
+      "age": "iron",
+      "hp": 160,
+      "attack": 13,
+      "armor_melee": 2,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 1.2,
+      "los": 4,
+      "cost": {
+        "food": 35,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "train_time": 27,
+      "pop": 1,
+      "prerequisites": [
+        "legion"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "long_swordsman",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": [
+        "RoR/classic HP 160; some DE wiki tables show different HP — using classic RoR manual / BlackDouglas."
+      ]
+    },
+    {
+      "key": "hoplite",
+      "name_en": "Hoplite",
+      "name_vi": "Hoplite",
+      "category": "infantry",
+      "building": "academy",
+      "age": "bronze",
+      "hp": 120,
+      "attack": 17,
+      "armor_melee": 5,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 0.9,
+      "los": 4,
+      "cost": {
+        "food": 60,
+        "wood": 0,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 36,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "phalanx",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "phalanx",
+      "name_en": "Phalanx",
+      "name_vi": "Phalanx",
+      "category": "infantry",
+      "building": "academy",
+      "age": "iron",
+      "hp": 120,
+      "attack": 20,
+      "armor_melee": 7,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 0.9,
+      "los": 4,
+      "cost": {
+        "food": 60,
+        "wood": 0,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 36,
+      "pop": 1,
+      "prerequisites": [
+        "phalanx"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "hoplite",
+      "upgrade_to": "centurion",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "centurion",
+      "name_en": "Centurion",
+      "name_vi": "Centurion",
+      "category": "infantry",
+      "building": "academy",
+      "age": "iron",
+      "hp": 160,
+      "attack": 30,
+      "armor_melee": 8,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 0.9,
+      "los": 4,
+      "cost": {
+        "food": 60,
+        "wood": 0,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 36,
+      "pop": 1,
+      "prerequisites": [
+        "centurion",
+        "aristocracy"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "phalanx",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scout",
+      "name_en": "Scout",
+      "name_vi": "Trinh sát",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "tool",
+      "hp": 60,
+      "attack": 3,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.9,
+      "speed": 2.0,
+      "los": 8,
+      "cost": {
+        "food": 100,
+        "wood": 0,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "wide_vision"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": [
+        "Classic LOS 8; gains +2 LOS in Bronze and +2 in Iron."
+      ]
+    },
+    {
+      "key": "camel_rider",
+      "name_en": "Camel Rider",
+      "name_vi": "Kỵ lạc đà",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "bronze",
+      "hp": 125,
+      "attack": 6,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.5,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 70,
+        "wood": 0,
+        "gold": 60,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [
+        {
+          "vs": "cavalry",
+          "bonus": 8
+        },
+        {
+          "vs": "horse_archers",
+          "bonus": 8
+        },
+        {
+          "vs": "chariots",
+          "bonus": 4
+        }
+      ],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "ror",
+      "notes": [
+        "RoR manual: +8 vs cavalry and horse archers; +4 vs chariots. Classic RoR had no elephant bonus; DE added +4 vs elephants."
+      ]
+    },
+    {
+      "key": "chariot",
+      "name_en": "Chariot",
+      "name_vi": "Xe ngựa",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "bronze",
+      "hp": 100,
+      "attack": 7,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.4,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 40,
+        "wood": 60,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "wheel"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "priest",
+          "bonus_multiplier": 2
+        }
+      ],
+      "special": [
+        "high_conversion_resistance"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "scythe_chariot",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scythe_chariot",
+      "name_en": "Scythe Chariot",
+      "name_vi": "Xe lưỡi liềm",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "iron",
+      "hp": 120,
+      "attack": 9,
+      "armor_melee": 2,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.4,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 40,
+        "wood": 60,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "scythe_chariot",
+        "nobility",
+        "wheel"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "priest",
+          "bonus": 7
+        }
+      ],
+      "special": [
+        "high_conversion_resistance",
+        "trample_adjacent"
+      ],
+      "upgrade_from": "chariot",
+      "upgrade_to": null,
+      "expansion": "ror",
+      "notes": []
+    },
+    {
+      "key": "cavalry",
+      "name_en": "Cavalry",
+      "name_vi": "Kỵ binh",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "bronze",
+      "hp": 150,
+      "attack": 8,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.3,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 70,
+        "wood": 0,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [
+        {
+          "vs": "barracks_infantry_except_slinger",
+          "bonus": 5
+        }
+      ],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "heavy_cavalry",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_cavalry",
+      "name_en": "Heavy Cavalry",
+      "name_vi": "Kỵ binh nặng",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "iron",
+      "hp": 150,
+      "attack": 10,
+      "armor_melee": 1,
+      "armor_pierce": 1,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.3,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 70,
+        "wood": 0,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "heavy_cavalry"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "barracks_infantry_except_slinger",
+          "bonus": 5
+        }
+      ],
+      "special": [],
+      "upgrade_from": "cavalry",
+      "upgrade_to": "cataphract",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "cataphract",
+      "name_en": "Cataphract",
+      "name_vi": "Cataphract",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "iron",
+      "hp": 180,
+      "attack": 12,
+      "armor_melee": 3,
+      "armor_pierce": 1,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.3,
+      "speed": 2.0,
+      "los": 4,
+      "cost": {
+        "food": 70,
+        "wood": 0,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "cataphract",
+        "metallurgy"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "barracks_infantry_except_slinger",
+          "bonus": 5
+        }
+      ],
+      "special": [],
+      "upgrade_from": "heavy_cavalry",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "war_elephant",
+      "name_en": "War Elephant",
+      "name_vi": "Voi chiến",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "iron",
+      "hp": 600,
+      "attack": 15,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.0,
+      "speed": 0.9,
+      "los": 5,
+      "cost": {
+        "food": 170,
+        "wood": 0,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "trample_adjacent",
+        "attack_not_upgradable"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "armored_elephant",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "armored_elephant",
+      "name_en": "Armored Elephant",
+      "name_vi": "Voi bọc thép",
+      "category": "cavalry",
+      "building": "stable",
+      "age": "iron",
+      "hp": 600,
+      "attack": 18,
+      "armor_melee": 2,
+      "armor_pierce": 1,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.0,
+      "speed": 0.9,
+      "los": 5,
+      "cost": {
+        "food": 170,
+        "wood": 0,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [
+        "armored_elephant",
+        "iron_shield"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "walls_towers",
+          "bonus": "increased"
+        }
+      ],
+      "special": [
+        "trample_adjacent",
+        "attack_not_upgradable"
+      ],
+      "upgrade_from": "war_elephant",
+      "upgrade_to": null,
+      "expansion": "ror",
+      "notes": []
+    },
+    {
+      "key": "bowman",
+      "name_en": "Bowman",
+      "name_vi": "Cung thủ",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "tool",
+      "hp": 35,
+      "attack": 3,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 5,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.4,
+      "speed": 1.2,
+      "los": 6,
+      "cost": {
+        "food": 40,
+        "wood": 20,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "improved_bowman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "improved_bowman",
+      "name_en": "Improved Bowman",
+      "name_vi": "Cung thủ cải tiến",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "bronze",
+      "hp": 40,
+      "attack": 4,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 6,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.4,
+      "speed": 1.2,
+      "los": 7,
+      "cost": {
+        "food": 40,
+        "wood": 0,
+        "gold": 20,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [
+        "improved_bow"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "bowman",
+      "upgrade_to": "composite_bowman",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "composite_bowman",
+      "name_en": "Composite Bowman",
+      "name_vi": "Cung thủ phức hợp",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "bronze",
+      "hp": 45,
+      "attack": 5,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.4,
+      "speed": 1.2,
+      "los": 8,
+      "cost": {
+        "food": 40,
+        "wood": 0,
+        "gold": 20,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [
+        "composite_bow"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "improved_bowman",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "chariot_archer",
+      "name_en": "Chariot Archer",
+      "name_vi": "Xạ thủ xe ngựa",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "bronze",
+      "hp": 70,
+      "attack": 4,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 2.0,
+      "los": 8,
+      "cost": {
+        "food": 40,
+        "wood": 70,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "wheel"
+      ],
+      "attack_bonuses": [
+        {
+          "vs": "priest",
+          "bonus_multiplier": 3
+        }
+      ],
+      "special": [
+        "high_conversion_resistance"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "elephant_archer",
+      "name_en": "Elephant Archer",
+      "name_vi": "Xạ thủ voi",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "iron",
+      "hp": 600,
+      "attack": 5,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 0.9,
+      "los": 8,
+      "cost": {
+        "food": 180,
+        "wood": 0,
+        "gold": 60,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "horse_archer",
+      "name_en": "Horse Archer",
+      "name_vi": "Kỵ xạ",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "iron",
+      "hp": 60,
+      "attack": 7,
+      "armor_melee": 0,
+      "armor_pierce": 2,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 2.2,
+      "los": 8,
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 70,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "heavy_horse_archer",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "heavy_horse_archer",
+      "name_en": "Heavy Horse Archer",
+      "name_vi": "Kỵ xạ nặng",
+      "category": "archer",
+      "building": "archery_range",
+      "age": "iron",
+      "hp": 90,
+      "attack": 8,
+      "armor_melee": 0,
+      "armor_pierce": 2,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 2.5,
+      "los": 8,
+      "cost": {
+        "food": 50,
+        "wood": 0,
+        "gold": 70,
+        "stone": 0
+      },
+      "train_time": 40,
+      "pop": 1,
+      "prerequisites": [
+        "heavy_horse_archer",
+        "chain_mail_archers"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "horse_archer",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "stone_thrower",
+      "name_en": "Stone Thrower",
+      "name_vi": "Máy ném đá",
+      "category": "siege",
+      "building": "siege_workshop",
+      "age": "bronze",
+      "hp": 75,
+      "attack": 50,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 10,
+      "min_range": 2,
+      "attack_type": "melee",
+      "reload_time": 5.0,
+      "speed": 0.8,
+      "los": 10,
+      "cost": {
+        "food": 0,
+        "wood": 180,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 60,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "area_damage_small"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "catapult",
+      "expansion": "aoe1",
+      "notes": [
+        "Attack type treated as siege/melee vs buildings; pierce armor does not reduce stone-thrower damage the same way as arrows."
+      ]
+    },
+    {
+      "key": "catapult",
+      "name_en": "Catapult",
+      "name_vi": "Máy công thành",
+      "category": "siege",
+      "building": "siege_workshop",
+      "age": "iron",
+      "hp": 75,
+      "attack": 60,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 12,
+      "min_range": 2,
+      "attack_type": "melee",
+      "reload_time": 5.0,
+      "speed": 0.8,
+      "los": 12,
+      "cost": {
+        "food": 0,
+        "wood": 180,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 60,
+      "pop": 1,
+      "prerequisites": [
+        "catapult"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "area_damage_medium"
+      ],
+      "upgrade_from": "stone_thrower",
+      "upgrade_to": "heavy_catapult",
+      "expansion": "aoe1",
+      "notes": [
+        "RoR manual lists attack 60; some classic tables still show 50 — using RoR manual."
+      ]
+    },
+    {
+      "key": "heavy_catapult",
+      "name_en": "Heavy Catapult",
+      "name_vi": "Máy công thành nặng",
+      "category": "siege",
+      "building": "siege_workshop",
+      "age": "iron",
+      "hp": 150,
+      "attack": 60,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 13,
+      "min_range": 2,
+      "attack_type": "melee",
+      "reload_time": 5.0,
+      "speed": 0.8,
+      "los": 13,
+      "cost": {
+        "food": 0,
+        "wood": 180,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 60,
+      "pop": 1,
+      "prerequisites": [
+        "heavy_catapult",
+        "siegecraft"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "area_damage_large"
+      ],
+      "upgrade_from": "catapult",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "ballista",
+      "name_en": "Ballista",
+      "name_vi": "Nỏ lớn",
+      "category": "siege",
+      "building": "siege_workshop",
+      "age": "iron",
+      "hp": 55,
+      "attack": 40,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 9,
+      "min_range": 3,
+      "attack_type": "pierce",
+      "reload_time": 3.0,
+      "speed": 0.8,
+      "los": 9,
+      "cost": {
+        "food": 0,
+        "wood": 100,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": null,
+      "upgrade_to": "helepolis",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "helepolis",
+      "name_en": "Helepolis",
+      "name_vi": "Helepolis",
+      "category": "siege",
+      "building": "siege_workshop",
+      "age": "iron",
+      "hp": 55,
+      "attack": 40,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 10,
+      "min_range": 3,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 0.8,
+      "los": 10,
+      "cost": {
+        "food": 0,
+        "wood": 100,
+        "gold": 80,
+        "stone": 0
+      },
+      "train_time": 50,
+      "pop": 1,
+      "prerequisites": [
+        "helepolis",
+        "craftsmanship"
+      ],
+      "attack_bonuses": [],
+      "special": [],
+      "upgrade_from": "ballista",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fishing_boat",
+      "name_en": "Fishing Boat",
+      "name_vi": "Thuyền đánh cá",
+      "category": "ship",
+      "building": "dock",
+      "age": "stone",
+      "hp": 45,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 1.45,
+      "los": 5,
+      "cost": {
+        "food": 0,
+        "wood": 50,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 20,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "fish",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "fishing_ship",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fishing_ship",
+      "name_en": "Fishing Ship",
+      "name_vi": "Tàu đánh cá",
+      "category": "ship",
+      "building": "dock",
+      "age": "bronze",
+      "hp": 75,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 2.1,
+      "los": 6,
+      "cost": {
+        "food": 0,
+        "wood": 50,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 20,
+      "pop": 1,
+      "prerequisites": [
+        "fishing_ship"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "fish",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "fishing_boat",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "trade_boat",
+      "name_en": "Trade Boat",
+      "name_vi": "Thuyền buôn",
+      "category": "ship",
+      "building": "dock",
+      "age": "stone",
+      "hp": 200,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 2.1,
+      "los": 5,
+      "cost": {
+        "food": 0,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 25,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "trade",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "merchant_ship",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "merchant_ship",
+      "name_en": "Merchant Ship",
+      "name_vi": "Tàu buôn",
+      "category": "ship",
+      "building": "dock",
+      "age": "bronze",
+      "hp": 250,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 2.5,
+      "los": 6,
+      "cost": {
+        "food": 0,
+        "wood": 100,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 25,
+      "pop": 1,
+      "prerequisites": [
+        "merchant_ship"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "trade",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "trade_boat",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "light_transport",
+      "name_en": "Light Transport",
+      "name_vi": "Tàu chở quân nhẹ",
+      "category": "ship",
+      "building": "dock",
+      "age": "tool",
+      "hp": 150,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 1.45,
+      "los": 5,
+      "cost": {
+        "food": 0,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 38,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "transport",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "heavy_transport",
+      "expansion": "aoe1",
+      "notes": [
+        "Garrison/transport capacity: classic sources often list ~5; exact capacity uncertain across patches."
+      ]
+    },
+    {
+      "key": "heavy_transport",
+      "name_en": "Heavy Transport",
+      "name_vi": "Tàu chở quân nặng",
+      "category": "ship",
+      "building": "dock",
+      "age": "iron",
+      "hp": 200,
+      "attack": 0,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 0,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 0.0,
+      "speed": 1.8,
+      "los": 6,
+      "cost": {
+        "food": 0,
+        "wood": 150,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 38,
+      "pop": 1,
+      "prerequisites": [
+        "heavy_transport"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "transport",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "light_transport",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "scout_ship",
+      "name_en": "Scout Ship",
+      "name_vi": "Tàu trinh sát",
+      "category": "ship",
+      "building": "dock",
+      "age": "tool",
+      "hp": 120,
+      "attack": 5,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 5,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.4,
+      "speed": 1.8,
+      "los": 6,
+      "cost": {
+        "food": 0,
+        "wood": 135,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [],
+      "attack_bonuses": [],
+      "special": [
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "war_galley",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "war_galley",
+      "name_en": "War Galley",
+      "name_vi": "Chiến thuyền",
+      "category": "ship",
+      "building": "dock",
+      "age": "bronze",
+      "hp": 160,
+      "attack": 8,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 6,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 1.5,
+      "speed": 1.8,
+      "los": 7,
+      "cost": {
+        "food": 0,
+        "wood": 135,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [
+        "war_galley"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "scout_ship",
+      "upgrade_to": "trireme",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "fire_galley",
+      "name_en": "Fire Galley",
+      "name_vi": "Thuyền lửa",
+      "category": "ship",
+      "building": "dock",
+      "age": "iron",
+      "hp": 200,
+      "attack": 24,
+      "armor_melee": 1,
+      "armor_pierce": 0,
+      "range": 1,
+      "min_range": 0,
+      "attack_type": "melee",
+      "reload_time": 1.0,
+      "speed": 1.8,
+      "los": 5,
+      "cost": {
+        "food": 0,
+        "wood": 115,
+        "gold": 40,
+        "stone": 0
+      },
+      "train_time": 45,
+      "pop": 1,
+      "prerequisites": [
+        "war_galley"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "conversion_resistance_2x",
+        "takes_bonus_damage_from_siege"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": null,
+      "expansion": "ror",
+      "notes": [
+        "RoR manual cost 115W+40G (artho lists 135W+40G). Manual: +5 dmg from Ballista/Helepolis, +10 from other siege; community pages also cite higher siege vulnerability."
+      ]
+    },
+    {
+      "key": "trireme",
+      "name_en": "Trireme",
+      "name_vi": "Tam liệt",
+      "category": "ship",
+      "building": "dock",
+      "age": "iron",
+      "hp": 200,
+      "attack": 12,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 7,
+      "min_range": 0,
+      "attack_type": "pierce",
+      "reload_time": 2.0,
+      "speed": 1.8,
+      "los": 8,
+      "cost": {
+        "food": 0,
+        "wood": 135,
+        "gold": 0,
+        "stone": 0
+      },
+      "train_time": 30,
+      "pop": 1,
+      "prerequisites": [
+        "trireme"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "war_galley",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "catapult_trireme",
+      "name_en": "Catapult Trireme",
+      "name_vi": "Tam liệt máy bắn",
+      "category": "ship",
+      "building": "dock",
+      "age": "iron",
+      "hp": 120,
+      "attack": 35,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 9,
+      "min_range": 2,
+      "attack_type": "melee",
+      "reload_time": 5.0,
+      "speed": 1.4,
+      "los": 9,
+      "cost": {
+        "food": 0,
+        "wood": 135,
+        "gold": 75,
+        "stone": 0
+      },
+      "train_time": 45,
+      "pop": 1,
+      "prerequisites": [
+        "catapult_trireme"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "area_damage_small",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": null,
+      "upgrade_to": "juggernaut",
+      "expansion": "aoe1",
+      "notes": []
+    },
+    {
+      "key": "juggernaut",
+      "name_en": "Juggernaut",
+      "name_vi": "Siêu chiến thuyền",
+      "category": "ship",
+      "building": "dock",
+      "age": "iron",
+      "hp": 200,
+      "attack": 35,
+      "armor_melee": 0,
+      "armor_pierce": 0,
+      "range": 10,
+      "min_range": 2,
+      "attack_type": "melee",
+      "reload_time": 5.0,
+      "speed": 1.4,
+      "los": 10,
+      "cost": {
+        "food": 0,
+        "wood": 135,
+        "gold": 75,
+        "stone": 0
+      },
+      "train_time": 45,
+      "pop": 1,
+      "prerequisites": [
+        "juggernaut",
+        "engineering"
+      ],
+      "attack_bonuses": [],
+      "special": [
+        "area_damage_medium",
+        "conversion_resistance_2x"
+      ],
+      "upgrade_from": "catapult_trireme",
+      "upgrade_to": null,
+      "expansion": "aoe1",
+      "notes": []
+    }
+  ]
+}
