@@ -11,10 +11,17 @@ const ResourceScene := preload("res://scenes/resource_node.tscn")
 @onready var camera: Camera2D = $Camera2D
 @onready var ghost: Polygon2D = $World/BuildGhost
 @onready var box: ColorRect = $UI/SelectBox
+@onready var desktop_hud: CanvasLayer = $HUD
+@onready var mobile_hud: CanvasLayer = $MobileHUD
 
 var _drag_start: Vector2 = Vector2.ZERO
 var _dragging: bool = false
 var _occupied: Dictionary = {} ## "x,y" -> true
+
+# Touch / mobile
+var _touches: Dictionary = {} ## index -> {start, last, moved}
+var _pan_touch: int = -1
+var _primary_touch: int = -1
 
 
 func _ready() -> void:
@@ -26,6 +33,7 @@ func _ready() -> void:
 	_spawn_enemies()
 	ghost.visible = false
 	box.visible = false
+	_setup_layout_mode()
 	var civ = DataRepo.economy.get("civ", {})
 	GameState.toast("Phe: %s — bắt đầu Đồ Đá" % str(civ.get("faction_vi", "Văn Lang")))
 	var args := OS.get_cmdline_user_args()
@@ -33,6 +41,35 @@ func _ready() -> void:
 		call_deferred("_run_demo_sequence")
 	if "--capture" in args:
 		call_deferred("_auto_capture")
+
+
+func _setup_layout_mode() -> void:
+	GameState.mobile_layout = GameState.use_mobile_layout()
+	if desktop_hud and desktop_hud.has_method("_sync_visibility"):
+		desktop_hud._sync_visibility()
+	elif desktop_hud:
+		desktop_hud.visible = not GameState.mobile_layout
+	if mobile_hud:
+		if mobile_hud.has_method("activate"):
+			mobile_hud.activate(GameState.mobile_layout)
+		else:
+			mobile_hud.visible = GameState.mobile_layout
+		if mobile_hud.has_signal("camera_jump"):
+			mobile_hud.camera_jump.connect(func(p: Vector2): camera.position = p)
+		if mobile_hud.has_signal("select_all_villagers"):
+			mobile_hud.select_all_villagers.connect(_select_all_villagers)
+		if mobile_hud.has_signal("train_pressed"):
+			mobile_hud.train_pressed.connect(_train_selected)
+		if mobile_hud.has_signal("cancel_pressed"):
+			mobile_hud.cancel_pressed.connect(func():
+				GameState.build_mode = ""
+				ghost.visible = false
+			)
+	if GameState.mobile_layout:
+		camera.zoom = Vector2(0.95, 0.95)
+		# Offset camera slightly so play area (right of left panel) feels centered
+		camera.offset = Vector2(GameState.left_panel_width * 0.35, 0)
+		GameState.toast("Chế độ cảm ứng landscape")
 
 
 func _auto_capture() -> void:
@@ -202,17 +239,33 @@ func _camera_move(delta: float) -> void:
 		camera.position += dir.normalized() * 420.0 * delta
 
 
+func _select_all_villagers() -> void:
+	var vill := []
+	for u in get_tree().get_nodes_in_group("player_units"):
+		if u is GameUnit and u.is_villager():
+			vill.append(u)
+	GameState.set_selection(vill)
+
+
+func _screen_to_world(screen_pos: Vector2) -> Vector2:
+	return get_canvas_transform().affine_inverse() * screen_pos
+
+
+func _in_play_view(screen_pos: Vector2) -> bool:
+	if not GameState.mobile_layout:
+		return true
+	if mobile_hud and mobile_hud.has_method("play_area_has_point"):
+		return mobile_hud.play_area_has_point(screen_pos)
+	return screen_pos.x >= GameState.left_panel_width
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cancel_action"):
 		GameState.build_mode = ""
 		ghost.visible = false
 		return
 	if event.is_action_pressed("select_all_villagers"):
-		var vill := []
-		for u in get_tree().get_nodes_in_group("player_units"):
-			if u is GameUnit and u.is_villager():
-				vill.append(u)
-		GameState.set_selection(vill)
+		_select_all_villagers()
 		return
 	if event.is_action_pressed("build_house"):
 		_try_set_build("house")
@@ -230,8 +283,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		_train_selected()
 		return
 
+	# --- Touch (mobile / web) ---
+	if event is InputEventScreenTouch:
+		_handle_screen_touch(event as InputEventScreenTouch)
+		return
+	if event is InputEventScreenDrag:
+		_handle_screen_drag(event as InputEventScreenDrag)
+		return
+
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		# On mobile layout, emulate touch from mouse for desktop testing
+		if GameState.mobile_layout and mb.button_index == MOUSE_BUTTON_LEFT:
+			var st := InputEventScreenTouch.new()
+			st.index = 0
+			st.pressed = mb.pressed
+			st.position = mb.position
+			_handle_screen_touch(st)
+			return
 		var world_pos := get_global_mouse_position()
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
 			camera.zoom = (camera.zoom * 1.1).clamp(Vector2(0.4, 0.4), Vector2(2.5, 2.5))
@@ -256,8 +325,82 @@ func _unhandled_input(event: InputEvent) -> void:
 			ghost.visible = false
 			_issue_command(world_pos)
 
-	if event is InputEventMouseMotion and _dragging:
+	if event is InputEventMouseMotion and _dragging and not GameState.mobile_layout:
 		_update_box(get_global_mouse_position())
+
+
+func _handle_screen_touch(ev: InputEventScreenTouch) -> void:
+	var screen := ev.position
+	if not _in_play_view(screen):
+		return
+	var world_pos := _screen_to_world(screen)
+	if ev.pressed:
+		_touches[ev.index] = {"start": screen, "last": screen, "moved": false, "world": world_pos}
+		# Second finger = command at that point while something is selected / build place
+		if _touches.size() >= 2:
+			if GameState.build_mode != "":
+				_place_building(world_pos)
+			elif not GameState.selected.is_empty():
+				_issue_command(world_pos)
+			return
+		_primary_touch = ev.index
+		_pan_touch = ev.index
+	else:
+		if not _touches.has(ev.index):
+			return
+		var info: Dictionary = _touches[ev.index]
+		var moved: bool = bool(info.get("moved", false))
+		_touches.erase(ev.index)
+		if ev.index == _pan_touch:
+			_pan_touch = -1
+		if moved:
+			return
+		# Tap
+		if GameState.build_mode != "":
+			_place_building(world_pos)
+			return
+		_mobile_tap(world_pos)
+
+
+func _handle_screen_drag(ev: InputEventScreenDrag) -> void:
+	if not _touches.has(ev.index):
+		return
+	if not _in_play_view(ev.position):
+		return
+	var info: Dictionary = _touches[ev.index]
+	info["last"] = ev.position
+	if ev.position.distance_to(info["start"]) > 12.0:
+		info["moved"] = true
+	_touches[ev.index] = info
+	# One-finger pan
+	if _touches.size() == 1 and ev.index == _pan_touch and GameState.build_mode == "":
+		camera.position -= ev.relative / camera.zoom.x
+
+
+func _mobile_tap(world_pos: Vector2) -> void:
+	## Tap select; tap-again on map/target issues command.
+	var own_u := _pick_unit_at(world_pos, false)
+	var own_b := _pick_building_at(world_pos)
+	if own_u and own_u.team == GameState.player_team:
+		GameState.set_selection([own_u])
+		return
+	if own_b and own_b.team == GameState.player_team:
+		# Own incomplete building while villagers selected -> continue build
+		if not GameState.selected.is_empty() and not own_b.is_complete():
+			var only_villagers := true
+			for n in GameState.selected:
+				if not (n is GameUnit and n.is_villager()):
+					only_villagers = false
+					break
+			if only_villagers:
+				_issue_command(world_pos)
+				return
+		GameState.set_selection([own_b])
+		return
+	if not GameState.selected.is_empty():
+		_issue_command(world_pos)
+	else:
+		GameState.clear_selection()
 
 
 func _try_set_build(key: String) -> void:
@@ -270,7 +413,10 @@ func _try_set_build(key: String) -> void:
 		GameState.toast("Chọn dân để xây")
 		return
 	GameState.build_mode = key
-	GameState.toast("Đặt %s (LMB)" % key)
+	if GameState.mobile_layout:
+		GameState.toast("Đặt %s — chạm bản đồ" % key)
+	else:
+		GameState.toast("Đặt %s (LMB)" % key)
 
 
 func _train_selected() -> void:
@@ -290,7 +436,11 @@ func _update_ghost() -> void:
 		ghost.visible = false
 		return
 	ghost.visible = true
-	var grid := Iso.world_to_grid(get_global_mouse_position())
+	var pointer := get_viewport().get_mouse_position()
+	if GameState.mobile_layout and not _in_play_view(pointer):
+		ghost.visible = false
+		return
+	var grid := Iso.world_to_grid(_screen_to_world(pointer) if GameState.mobile_layout else get_global_mouse_position())
 	var bdata := DataRepo.building(GameState.build_mode)
 	var fp := Vector2i(int(bdata.get("footprint", {}).get("w", 2)), int(bdata.get("footprint", {}).get("h", 2)))
 	ghost.position = Iso.footprint_center(grid.x, grid.y, fp.x, fp.y)

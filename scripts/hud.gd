@@ -21,6 +21,11 @@ func _ready() -> void:
 	help_label.text = "LMB chọn · RMB lệnh · H Nhà · B Barracks · G Granary · S Kho · Q luyện · . chọn dân · WASD/QE camera"
 	_refresh()
 	_on_selection()
+	call_deferred("_sync_visibility")
+
+
+func _sync_visibility() -> void:
+	visible = not GameState.mobile_layout
 
 
 func _process(delta: float) -> void:

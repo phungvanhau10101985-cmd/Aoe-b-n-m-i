@@ -1,0 +1,182 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmobilehud01"]
+
+[ext_resource type="Script" path="res://scripts/mobile_hud.gd" id="1_mh"]
+
+[node name="MobileHUD" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_mh")
+
+[node name="Root" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LeftPanel" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Root/LeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="CmdBox" type="VBoxContainer" parent="Root/LeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "Lệnh"
+horizontal_alignment = 1
+
+[node name="Selection" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "Chưa chọn"
+autowrap_mode = 2
+
+[node name="Fixed" type="VBoxContainer" parent="Root/LeftPanel/Margin/CmdBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BtnAllVillagers" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Chọn dân"
+
+[node name="BtnHouse" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Xây Nhà"
+
+[node name="BtnBarracks" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Barracks"
+
+[node name="BtnGranary" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Granary"
+
+[node name="BtnStorage" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Kho chứa"
+
+[node name="BtnTrain" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Luyện (Q)"
+
+[node name="BtnCancel" type="Button" parent="Root/LeftPanel/Margin/CmdBox/Fixed"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Hủy"
+
+[node name="Dynamic" type="VBoxContainer" parent="Root/LeftPanel/Margin/CmdBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Hint" type="Label" parent="Root/LeftPanel/Margin/CmdBox"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(0.65, 0.7, 0.65, 1)
+theme_override_font_sizes/font_size = 10
+text = "hint"
+autowrap_mode = 3
+
+[node name="PlayArea" type="Control" parent="Root"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ResBar" type="ColorRect" parent="Root/PlayArea"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.06, 0.88)
+
+[node name="Civ" type="Label" parent="Root/PlayArea/ResBar"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 120.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 13
+text = "Văn Lang"
+
+[node name="Resources" type="Label" parent="Root/PlayArea/ResBar"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "resources"
+horizontal_alignment = 1
+
+[node name="Pop" type="Label" parent="Root/PlayArea/ResBar"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -12.0
+offset_right = -8.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "0/4"
+horizontal_alignment = 2
+
+[node name="Message" type="Label" parent="Root/PlayArea"]
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 420.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="Minimap" type="Control" parent="Root/PlayArea"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -122.0
+offset_top = -122.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
