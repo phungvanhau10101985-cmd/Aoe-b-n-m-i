@@ -189,11 +189,10 @@ func _destroy() -> void:
 
 func _style() -> void:
 	if _sprite:
-		_sprite.texture = Art.building_tex(building_key, complete)
-		var sc := 1.0 + maxf(0.0, float(footprint.x - 2) * 0.12)
-		_sprite.scale = Vector2(sc, sc)
+		var sh := Art.building_sheet(building_key, complete)
+		sh.apply(_sprite, 0, 0, false)
 		if team != GameState.player_team:
-			_sprite.modulate = Color(1.0, 0.55, 0.55)
+			_sprite.modulate = Color(1.0, 0.72, 0.72)
 		else:
 			_sprite.modulate = Color.WHITE
 	if _body:

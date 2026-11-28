@@ -27,6 +27,9 @@ var carry_type: String = ""
 var carry_amount: float = 0.0
 var attack_cd: float = 0.0
 var selected: bool = false
+var _anim: float = 0.0
+var _face_row: int = 0
+var _face_flip: bool = false
 
 const PX_PER_TILE := 48.0
 
@@ -132,7 +135,7 @@ func _physics_process(delta: float) -> void:
 		Order.IDLE:
 			velocity = Vector2.ZERO
 	move_and_slide()
-	_update_visuals()
+	_update_visuals(delta)
 	z_index = int(global_position.y)
 
 
@@ -266,16 +269,71 @@ func _die() -> void:
 
 
 func _style() -> void:
-	if _sprite:
-		_sprite.texture = Art.unit_tex(unit_key, team)
-		_sprite.scale = Vector2(1.15, 1.15)
 	if _body:
 		_body.visible = false
+	var shadow := get_node_or_null("Shadow")
+	if shadow:
+		shadow.visible = false
+	if team != GameState.player_team:
+		_sprite.modulate = Color(0.72, 0.8, 1.05)
+	else:
+		_sprite.modulate = Color.WHITE
 	_ring.polygon = Iso.diamond_points(16, 9)
 	_ring.color = Color(1, 0.95, 0.35, 0.4)
+	_paint_sheet(0.0)
 
 
-func _update_visuals() -> void:
+func _face_from(dir: Vector2) -> void:
+	if dir.length() < 0.01:
+		return
+	# 0 east, then clockwise on screen: SE, S, SW, W, NW, N, NE.
+	var sector := posmod(int(round(dir.angle() / (PI / 4.0))), 8)
+	match sector:
+		0:
+			_face_row = 2
+			_face_flip = false
+		1:
+			_face_row = 1
+			_face_flip = false
+		2:
+			_face_row = 0
+			_face_flip = false
+		3:
+			_face_row = 1
+			_face_flip = true
+		4:
+			_face_row = 2
+			_face_flip = true
+		5:
+			_face_row = 3
+			_face_flip = true
+		6:
+			_face_row = 4
+			_face_flip = false
+		_:
+			_face_row = 3
+			_face_flip = false
+
+
+func _paint_sheet(delta: float) -> void:
+	if _sprite == null:
+		return
+	_anim += delta
+	var moving := velocity.length() > 8.0
+	if moving:
+		_face_from(velocity)
+	var action := "idle"
+	if order == Order.ATTACK and not moving:
+		action = "attack"
+	elif moving:
+		action = "walk"
+	var sh := Art.unit_sheet(unit_key, action)
+	var frame := int(_anim * sh.fps)
+	sh.apply(_sprite, frame, _face_row, _face_flip)
+
+
+func _update_visuals(delta: float) -> void:
+	_paint_sheet(delta)
 	if _hp_bar:
 		_hp_bar.size.x = 24.0 * clampf(hp / max_hp, 0.0, 1.0)
 		_hp_bar.color = Color(0.2, 0.8, 0.2) if hp > max_hp * 0.4 else Color(0.85, 0.2, 0.15)

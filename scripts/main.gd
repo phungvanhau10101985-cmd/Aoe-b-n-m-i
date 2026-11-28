@@ -241,10 +241,8 @@ func _spawn_resources() -> void:
 
 func _add_deco_clump(grid: Vector2i) -> void:
 	var s := Sprite2D.new()
-	s.texture = Art.tex(Art.TREE_CLUMP)
-	s.centered = true
+	Art.sheet("tree_clump").apply(s, 0, 0, false)
 	s.position = Iso.grid_to_world(grid.x, grid.y)
-	s.offset = Vector2(0, -24)
 	s.z_index = int(s.position.y)
 	entities.add_child(s)
 
@@ -265,8 +263,7 @@ func _spawn_enemies() -> void:
 
 
 func _draw_ground() -> void:
-	var grass_a: Texture2D = Art.tex(Art.GRASS)
-	var grass_b: Texture2D = Art.tex(Art.GRASS_B)
+	var grass: Array[Texture2D] = [Art.tex(Art.GRASS), Art.tex(Art.GRASS_B), Art.tex(Art.GRASS_C)]
 	var dirt: Texture2D = Art.tex(Art.DIRT)
 	for y in range(0, 28):
 		for x in range(0, 28):
@@ -275,7 +272,7 @@ func _draw_ground() -> void:
 			if absi(x - 12) <= 2 and absi(y - 12) <= 2:
 				s.texture = dirt
 			else:
-				s.texture = grass_a if ((x + y) % 2 == 0) else grass_b
+				s.texture = grass[(x * 3 + y) % grass.size()]
 			s.centered = true
 			s.position = Iso.grid_to_world(x, y)
 			s.z_index = -1000

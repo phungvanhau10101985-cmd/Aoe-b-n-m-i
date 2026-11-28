@@ -56,18 +56,13 @@ func _style() -> void:
 		return
 	match kind:
 		Kind.WOOD:
-			_sprite.texture = Art.tex(Art.TREE)
-			_sprite.offset = Vector2(0, -20)
-			_sprite.scale = Vector2(1.0, 1.0)
+			Art.sheet("tree").apply(_sprite, 0, 0, false)
 		Kind.FOOD:
-			_sprite.texture = Art.tex(Art.BERRIES)
-			_sprite.offset = Vector2(0, -8)
+			Art.sheet("berries").apply(_sprite, 0, 0, false)
 		Kind.STONE:
-			_sprite.texture = Art.tex(Art.STONE_MINE)
-			_sprite.offset = Vector2(0, -8)
+			Art.sheet("stone_mine").apply(_sprite, 0, 0, false)
 		Kind.GOLD:
-			_sprite.texture = Art.tex(Art.GOLD_MINE)
-			_sprite.offset = Vector2(0, -8)
+			Art.sheet("gold_mine").apply(_sprite, 0, 0, false)
 
 
 func _update_label() -> void:

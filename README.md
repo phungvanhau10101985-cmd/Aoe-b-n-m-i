@@ -86,6 +86,6 @@ URL dạng: `https://<user>.github.io/<repo>/` (sau khi bật Pages).
 
 ## Notes
 
-- No Age of Empires assets — placeholders only. Sprite gốc không có trong repo này; phải tự vẽ trước khi phát hành.
+- Đồ họa là nét vẽ gốc (nón lá, nhà sàn, ruộng), xếp sheet giống thư mục tham khảo: cột = khung, hàng = hướng (nam, đông nam, đông, đông bắc, bắc), hotspot ở chân. Không dùng sprite Age of Empires. Sprite gốc không có trong repo này; phải tự vẽ trước khi phát hành.
 - Web export uses **no threads** (works without COOP/COEP headers).
 - Population: House/TC +4; training respects pop cap.
