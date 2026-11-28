@@ -263,20 +263,15 @@ func _spawn_enemies() -> void:
 
 
 func _draw_ground() -> void:
-	var grass: Array[Texture2D] = [Art.tex(Art.GRASS), Art.tex(Art.GRASS_B), Art.tex(Art.GRASS_C)]
-	var dirt: Texture2D = Art.tex(Art.DIRT)
-	for y in range(0, 28):
-		for x in range(0, 28):
-			var s := Sprite2D.new()
-			# Dirt plaza around TC
-			if absi(x - 12) <= 2 and absi(y - 12) <= 2:
-				s.texture = dirt
-			else:
-				s.texture = grass[(x * 3 + y) % grass.size()]
-			s.centered = true
-			s.position = Iso.grid_to_world(x, y)
-			s.z_index = -1000
-			ground.add_child(s)
+	# One carpet sampled from a seamless lawn, so tiles do not draw a grid.
+	# Origin matches tools/gen_ground.py (map 28, tile 64x32).
+	var tex := Art.tex("res://assets/terrain/ground_map.png")
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.position = Vector2(-896, -16)
+	s.z_index = -1000
+	ground.add_child(s)
 
 
 func _process(delta: float) -> void:
