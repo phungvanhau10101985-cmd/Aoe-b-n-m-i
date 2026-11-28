@@ -1,17 +1,18 @@
-# Godot 4
-.godot/
-*.translation
-export.cfg
-.import/
-*.tmp
 
-# OS / editor
-.DS_Store
 *~
-*.swp
-.vscode/
-.idea/
-
-# Local binaries
-*.x86_64
+.DS_Store
+export.cfg
+.godot/
 Godot_*
+# Godot 4
+.idea/
+.import/
+# Local binaries
+# OS / editor
+*.pyc
+__pycache__/
+*.swp
+*.tmp
+*.translation
+.vscode/
+*.x86_64
